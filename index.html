@@ -1,0 +1,695 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b111b"><script>
+const themeKey = 'expense-iphone-theme:' + new URL('.',location.href).pathname;
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f3f6f7' : '#0b111b';
+}
+let initialTheme = 'dark';
+try { if (localStorage.getItem(themeKey) === 'light') initialTheme = 'light'; } catch {}
+applyTheme(initialTheme);
+</script><title>Expense Studio</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Expense Studio">
+<meta name="mobile-web-app-capable" content="yes"><style>
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,sans-serif;color:#e2e8f0;background:#0b111b;font-size:14px}*{box-sizing:border-box}body{margin:0}header{background:#102c33;color:white;padding:24px max(22px,calc((100vw - 1320px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{margin:0;font-size:25px;letter-spacing:-.5px}header p{margin:7px 0 0;color:#b2d2d5}main{max-width:1320px;margin:0 auto;padding:20px}button,input,select{font:inherit}button{cursor:pointer;background:#141e2c;color:#dce6f2;border:1px solid #3b5066;border-radius:7px;padding:9px 13px;font-weight:600}button:hover{background:#243b47}button.primary{background:#0f766e;color:#ffffff;border-color:#258d82}button:disabled{opacity:.45;cursor:default}input,select{padding:9px 11px;border:1px solid #3b5066;background:#141e2c;border-radius:6px;color:#e2e8f0;min-width:0}input[type=checkbox]{accent-color:#63d6bd;width:17px;height:17px}nav{display:flex;gap:8px;margin:20px 0 12px}nav button.active{background:#102c33;color:white;border-color:#102c33}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{background:#141e2c;border:1px solid #2e4055;border-radius:10px;padding:16px}.card span{color:#a3b3c6;font-size:12px}.card strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.muted{color:#a3b3c6;font-size:12px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}.toolbar input[type=search]{flex:1;min-width:190px}.panel h2{font-size:17px;margin:0 0 8px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th{background:#1d2c3e;color:#b6c4d4;font-size:12px;font-weight:600;padding:11px 9px;white-space:nowrap}td{padding:11px 9px;border-bottom:1px solid #29384c;vertical-align:middle}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.groupname{font-weight:650;word-break:break-word}.tag{font-size:11px;border-radius:4px;padding:3px 6px;background:#143c36;color:#78e0c6;display:inline-block}.unknown{background:#3c301c;color:#f2cb83}.detail td{background:#101a28}.detail table td{font-size:12px;vertical-align:top}.detail table{table-layout:fixed}.detail .raw{overflow-wrap:anywhere;white-space:pre-wrap}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions input{width:210px}.progress{height:7px;background:#2b3c50;border-radius:8px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:#63d6bd}.note{border-left:3px solid #dcb369;padding:9px 12px;background:#30291e;margin:12px 0;color:#f1d393;font-size:13px}.status{font-size:13px;min-height:20px;color:#78e0c6;margin-top:9px}.hide{display:none!important}.right{margin-left:auto}.small{font-size:12px;padding:6px 9px}.danger{color:#f7a2a2}.nowrap{white-space:nowrap}.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:12px}footer{padding:16px 0;color:#a3b3c6;font-size:12px}.ruleform{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}.ruleform label{display:block;color:#a3b3c6;font-size:12px;margin-bottom:5px}.ruleform input,.ruleform select{width:100%} @media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.ruleform{grid-template-columns:1fr 1fr}main{padding:12px}.card strong{font-size:21px}}
+.exception-tag{background:#3d301d;color:#f2cb83}.txedit input{width:155px}.txedit{min-width:180px}.raw{overflow-wrap:anywhere;white-space:pre-wrap;max-width:520px}nav{flex-wrap:wrap}.detail table{min-width:840px}.txlist{min-width:900px}.group-toggle{background:none;border:none;text-align:left;padding:2px 0;font-weight:700;color:#78e0c6;display:flex;align-items:center;gap:7px;white-space:normal}.group-toggle:hover{background:none;text-decoration:underline}.detail>td{padding:15px;border-left:3px solid #63d6bd}.detail-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.detail .group-detail-table{min-width:1050px;table-layout:fixed}.detail .group-detail-table td{background:#141e2c}.detail .group-detail-table tr.has-exception td{background:#2c281e}.group-detail-table .txedit input{width:100%}.group-detail-table .txedit{min-width:0}.group-detail-table .actions{gap:5px;margin-top:5px}.group-detail-table .raw{max-width:none}.detail-scroll{overflow:auto;border:1px solid #2e4055;border-radius:6px}.group-bulk{background:#19342f;padding:9px;border-radius:6px}.group-bulk input{width:220px;max-width:100%}.detail .group-detail-table th{white-space:normal}.effective-label{margin-top:5px}.exception-nav{white-space:nowrap}#groupRows>tr:not(.detail)>td:nth-child(2){min-width:180px}
+.analysis-table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}.analysis-table th,.analysis-table td{padding:10px 12px;white-space:nowrap}.analysis-table th:first-child,.analysis-table td:first-child{position:sticky;left:0;z-index:1;background:#141e2c;min-width:190px;max-width:260px;white-space:normal;border-right:1px solid #2e4055}.analysis-table th:first-child{background:#1d2c3e;z-index:2}.analysis-table tfoot td{font-weight:700;background:#19342f}.analysis-table tfoot td:first-child{background:#19342f}.analysis-table td:last-child{font-weight:650;border-left:1px solid #2e4055}.analysis-table .cell-button{border:0;background:none;padding:0;font-weight:500;text-align:right;display:block;width:100%;font-variant-numeric:tabular-nums}.analysis-table .cell-button:hover{text-decoration:underline;color:#63d6bd}.analysis-table .cell-percent{display:block;color:#a3b3c6;font-size:11px;margin-top:4px}.analysis-table .zero{color:#90a2b7}.analysis-table .category-link{border:0;background:none;padding:0;text-align:left;white-space:normal}.analysis-table .category-link:hover{text-decoration:underline}.analysis-table .partial{font-size:10px;font-weight:400;display:block;color:#f2cb83}.analysis-kpis{margin:14px 0;grid-template-columns:repeat(3,1fr)}.analysis-controls label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a3b3c6}.analysis-controls select{font-size:14px}.analysis-table .percent-only{font-size:13px}.analysis-table tr:hover td{box-shadow:inset 0 0 0 1000px #63d6bd0d}@media(max-width:800px){.analysis-kpis{grid-template-columns:repeat(2,1fr)}}
+
+.cash-panel{border-bottom:1px solid #2e4055;margin-bottom:24px;padding-bottom:18px}.cash-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.cash-heading p{margin:4px 0 10px}.cash-legend{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0;font-size:12px;color:#b6c4d4}.cash-legend span{display:flex;align-items:center;gap:6px}.cash-legend i{width:13px;height:11px;border-radius:2px;display:inline-block}.cash-chart{overflow-x:auto}.cash-chart svg{display:block;width:100%;min-width:620px;height:auto;max-height:370px}.cash-panel summary{cursor:pointer;color:#78e0c6;font-weight:600}.cash-panel table{margin-top:8px}.cash-panel #cashCoverage{line-height:1.6}.cash-panel .muted{line-height:1.5}
+
+#analysis .analysis-table th,#analysis .analysis-table td{padding:6px 7px}#analysis .analysis-table th:first-child,#analysis .analysis-table td:first-child{min-width:155px;max-width:205px}#analysis .cell-percent{margin-top:2px}#analysis #cashRows td{padding:6px 8px}
+.watch-panel{border:1px solid #2e4055;border-radius:9px;padding:14px;margin:16px 0;background:#101a28}.watch-panel .toolbar{margin:8px 0}.watch-panel .toolbar label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a3b3c6}.watch-panel .cards{grid-template-columns:repeat(3,1fr);margin:12px 0}.watch-panel .card{padding:10px}.watch-panel .card strong{font-size:21px}.watch-table{min-width:650px}.watch-table th,.watch-table td{padding:7px 8px}.watch-table td:first-child{min-width:140px;max-width:250px;overflow-wrap:anywhere}.watch-bar{display:flex;align-items:center;height:15px;position:relative;background:#243348;border-radius:3px;min-width:110px}.watch-bar i{display:block;height:100%;position:absolute;border-radius:3px}.watch-bar:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:#91a4ba}.watch-up{color:#f6ab8b}.watch-down{color:#63d6bd}.watch-table .cell-button{border:0;background:none;text-align:right;padding:0;font-weight:600}.watch-table .cell-button:hover{text-decoration:underline}.watch-table .muted{font-size:11px}.watch-panel p{line-height:1.5}.watch-panel .watch-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px}.watch-panel .watch-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}.watch-panel .watch-empty{padding:12px;color:#a3b3c6}.watch-panel .watch-legend b{font-weight:500}@media(max-width:700px){.watch-panel .cards{grid-template-columns:1fr}.watch-panel .card strong{font-size:19px}}
+
+.cash-tooltip{position:fixed;z-index:9999;pointer-events:none;background:#1a2b3c;color:#f4f8f5;border:1px solid #435f78;border-radius:8px;padding:10px 13px;min-width:190px;box-shadow:0 4px 15px #0008;font-size:12px;line-height:1.5}.cash-tooltip strong{display:block;font-size:13px;margin-bottom:6px}.cash-tooltip .tip-row{display:flex;align-items:center;gap:7px;justify-content:space-between}.cash-tooltip .tip-row b{margin-left:auto;font-variant-numeric:tabular-nums}.cash-tooltip i{width:9px;height:9px;border-radius:2px;display:inline-block}.cash-tooltip small{display:block;color:#bdcddc;margin-top:5px;max-width:260px}.cash-chart .month-hit:focus{outline:none;stroke:#83b8d3;stroke-width:1;stroke-dasharray:4 3}.watch-table .pair-note{display:block;color:#a3b3c6;font-size:10px;margin-top:2px}.watch-table .mini-trend{width:82px;height:25px;display:block}.watch-table .watch-bar{min-width:90px}.watch-table th{white-space:normal}.watch-table{min-width:850px}
+.cat-pair{display:inline-flex;gap:5px;flex-wrap:wrap;align-items:center}.cat-pair input{width:145px!important;max-width:100%;font-size:12px}.cat-pair input:nth-child(2){background:#172839}.detail .cat-pair{display:flex}.detail .cat-pair input{width:100%!important}.analysis-table .child-row td:first-child{padding-left:26px!important;color:#b6c4d4}.analysis-table .parent-row td{font-weight:650;background:#182f32}.analysis-table .parent-row td:first-child{background:#182f32}.analysis-table .expand-cat{padding:1px 5px;margin-right:5px;font-size:12px}.ruleform{grid-template-columns:2fr 1fr 2fr auto}
+
+.subgroups{border:1px solid #34564f;border-radius:8px;margin:8px 0 15px;background:#141e2c;padding:10px}.subgroup{border-top:1px solid #2b433f;padding:10px 3px}.subgroup-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.subgroup-head .group-toggle{flex:1;min-width:220px}.subgroup-body{padding:8px 0 0 12px}.custom-preview{max-height:300px;overflow:auto;background:#141e2c;border:1px solid #2e4055;padding:8px;margin:8px 0}.subgroups .cat-pair input{width:140px!important}.subgroups .group-detail-table{min-width:840px}
+input::placeholder{color:#94a6bc;opacity:1}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #63d6bd;outline-offset:3px}button.primary:hover{background:#128276}button.primary:disabled:hover{background:#0f766e}::selection{background:#285a63;color:#f3fbff}
+
+:root {
+  --debit: #edaa76;
+  --credit: #54cbb7;
+  --balance: #a4b1ff;
+  --axis: #7990a8;
+  --grid: #2b3c50;
+  --tick: #a3b3c6;
+  --month: #b6c4d4;
+  --outline: #141e2c;
+  --increase: #f29b7a;
+  --decrease: #63d6bd;
+  --toolbar: #19342f;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --debit: #d58b51;
+  --credit: #16877b;
+  --balance: #5264b6;
+  --axis: #87999e;
+  --grid: #e4ebed;
+  --tick: #60757d;
+  --month: #526971;
+  --outline: #fff;
+  --increase: #bf593e;
+  --decrease: #14877b;
+  --toolbar: #edf5f4;
+}
+:root[data-theme="light"] { color:#162b35; background:#f3f6f7 }
+:root[data-theme="light"] :is(header) { background:#133b42; color:white }
+:root[data-theme="light"] :is(header p) { color:#c4d9db }
+:root[data-theme="light"] :is(button) { background:white; color:#183d42; border:1px solid #c7d4d7 }
+:root[data-theme="light"] :is(button:hover) { background:#e8f2f1 }
+:root[data-theme="light"] :is(button.primary) { background:#087d72; color:white; border-color:#087d72 }
+:root[data-theme="light"] :is(input,select) { border:1px solid #c8d4d7; background:white; color:#162b35 }
+:root[data-theme="light"] :is(input[type=checkbox]) { accent-color:#087d72 }
+:root[data-theme="light"] :is(nav button.active) { background:#133b42; color:white; border-color:#133b42 }
+:root[data-theme="light"] :is(.card,.panel) { background:white; border:1px solid #d9e2e4 }
+:root[data-theme="light"] :is(.card span) { color:#60757d }
+:root[data-theme="light"] :is(.muted) { color:#60757d }
+:root[data-theme="light"] :is(th) { background:#edf3f4; color:#526971 }
+:root[data-theme="light"] :is(td) { border-bottom:1px solid #e7edef }
+:root[data-theme="light"] :is(.tag) { background:#e8f3f0; color:#086e61 }
+:root[data-theme="light"] :is(.unknown) { background:#f4eee1; color:#8a6018 }
+:root[data-theme="light"] :is(.detail td) { background:#f7f9fa }
+:root[data-theme="light"] :is(.progress) { background:#e4ebed }
+:root[data-theme="light"] :is(.progress div) { background:#087d72 }
+:root[data-theme="light"] :is(.note) { border-left:3px solid #d5a54d; background:#fff9ed; color:#6a5528 }
+:root[data-theme="light"] :is(.status) { color:#17685e }
+:root[data-theme="light"] :is(.danger) { color:#ad3737 }
+:root[data-theme="light"] :is(footer) { color:#60757d }
+:root[data-theme="light"] :is(.ruleform label) { color:#60757d }
+:root[data-theme="light"] :is(.exception-tag) { background:#fff0d9; color:#85580c }
+:root[data-theme="light"] :is(.group-toggle) { color:#086e61 }
+:root[data-theme="light"] :is(.detail>td) { border-left:3px solid #087d72 }
+:root[data-theme="light"] :is(.detail .group-detail-table td) { background:white }
+:root[data-theme="light"] :is(.detail .group-detail-table tr.has-exception td) { background:#fffbef }
+:root[data-theme="light"] :is(.detail-scroll) { border:1px solid #d9e2e4 }
+:root[data-theme="light"] :is(.group-bulk) { background:#e9f2f1 }
+:root[data-theme="light"] :is(.analysis-table th:first-child,.analysis-table td:first-child) { background:#fff; border-right:1px solid #d9e2e4 }
+:root[data-theme="light"] :is(.analysis-table th:first-child) { background:#edf3f4 }
+:root[data-theme="light"] :is(.analysis-table tfoot td) { background:#e9f2f1 }
+:root[data-theme="light"] :is(.analysis-table tfoot td:first-child) { background:#e9f2f1 }
+:root[data-theme="light"] :is(.analysis-table td:last-child) { border-left:1px solid #d9e2e4 }
+:root[data-theme="light"] :is(.analysis-table .cell-button:hover) { color:#087d72 }
+:root[data-theme="light"] :is(.analysis-table .cell-percent) { color:#60757d }
+:root[data-theme="light"] :is(.analysis-table .zero) { color:#96a6aa }
+:root[data-theme="light"] :is(.analysis-table .partial) { color:#98631d }
+:root[data-theme="light"] :is(.analysis-controls label) { color:#60757d }
+:root[data-theme="light"] :is(.analysis-table tr:hover td) { box-shadow:inset 0 0 0 1000px #087d7205 }
+:root[data-theme="light"] :is(.cash-panel) { border-bottom:1px solid #d9e2e4 }
+:root[data-theme="light"] :is(.cash-legend) { color:#526971 }
+:root[data-theme="light"] :is(.cash-panel summary) { color:#086e61 }
+:root[data-theme="light"] :is(.watch-panel) { border:1px solid #d9e2e4; background:#fafcfc }
+:root[data-theme="light"] :is(.watch-panel .toolbar label) { color:#60757d }
+:root[data-theme="light"] :is(.watch-bar) { background:#eef2f3 }
+:root[data-theme="light"] :is(.watch-bar:after) { background:#819299 }
+:root[data-theme="light"] :is(.watch-up) { color:#a13c24 }
+:root[data-theme="light"] :is(.watch-down) { color:#087d72 }
+:root[data-theme="light"] :is(.watch-panel .watch-empty) { color:#60757d }
+:root[data-theme="light"] :is(.cash-tooltip) { background:#17343c; color:#fff; border:1px solid #284950; box-shadow:0 4px 15px #0003 }
+:root[data-theme="light"] :is(.cash-tooltip small) { color:#c9dce0 }
+:root[data-theme="light"] :is(.cash-chart .month-hit:focus) { stroke:#78979e }
+:root[data-theme="light"] :is(.watch-table .pair-note) { color:#60757d }
+:root[data-theme="light"] :is(.cat-pair input:nth-child(2)) { background:#f7faf9 }
+:root[data-theme="light"] :is(.analysis-table .child-row td:first-child) { color:#526971 }
+:root[data-theme="light"] :is(.analysis-table .parent-row td) { background:#f1f7f6 }
+:root[data-theme="light"] :is(.analysis-table .parent-row td:first-child) { background:#f1f7f6 }
+:root[data-theme="light"] :is(.subgroups) { border:1px solid #d4e3e0; background:#fff }
+:root[data-theme="light"] :is(.subgroup) { border-top:1px solid #e1e9e8 }
+:root[data-theme="light"] :is(.custom-preview) { background:#fff; border:1px solid #d9e2e4 }
+:root[data-theme="light"] input::placeholder { color: #637580 }
+:root[data-theme="light"] :focus-visible { outline-color: #087d72 }
+:root[data-theme="light"] button.primary:hover { background: #086c63 }
+#themeToggle { display: inline-flex; align-items: center; gap: 8px }
+#themeToggle::before { content: ""; width: 30px; height: 17px; border-radius: 10px; background: radial-gradient(circle at 8px 50%, white 5px, transparent 6px), #546672 }
+#themeToggle[aria-pressed="true"]::before { background: radial-gradient(circle at 22px 50%, white 5px, transparent 6px), #087d72 }
+
+#analysisMatrix { font-size: 12px; line-height: 1.3; }
+#analysis #analysisMatrix :is(th, td) { padding: 4px 6px; }
+#analysis #analysisMatrix :is(th, td):first-child { min-width: 112px; max-width: 175px; }
+#analysis #analysisMatrix .child-row td:first-child { padding-left: 18px !important; }
+#analysisMatrix .mini-trend { display: block; width: 68px; height: 18px; margin: auto; }
+#analysisMatrix .category-link { text-align: left; }
+#analysisExclude { margin-bottom: 8px; }
+#analysis > details + .tablewrap { margin-top: 8px; }
+
+/* Statement workspace */
+:root {
+  --canvas: #101815; --surface: #17221d; --raised: #1d2a23; --edge: #34463b;
+  --ink: #edf2e9; --soft: #b3c2b6; --mint: #b9eb9f; --accent-ink: #162719;
+  --tint: #283d30; --control: #1b2821; --debit: #e1ad7f; --credit: #86cfac;
+  --balance: #b4afe8; --outline: #17221d; --axis: #73887a; --grid: #34443a;
+  --tick: #e3ebe5; --month: #edf2e9;
+}
+:root[data-theme="light"] {
+  --canvas: #f3f4ef; --surface: #fdfef9; --raised: #eef2e9; --edge: #ccd7cb;
+  --ink: #19291f; --soft: #53685b; --mint: #285f44; --accent-ink: #fff;
+  --tint: #e2eddf; --control: #fbfcf7; --debit: #a65a32; --credit: #307a5d;
+  --balance: #6258aa; --outline: #fff; --axis: #748779; --grid: #d5ded1;
+  --tick: #546759; --month: #485f50;
+}
+html:root[data-theme] {background:var(--canvas);color:var(--ink)}
+body {min-height:100vh}
+html:root[data-theme] header {
+  min-height:66px; padding:12px max(24px,calc((100% - 1300px)/2));
+  background:var(--surface);color:var(--ink);border-bottom:1px solid var(--edge);
+}
+.identity {display:flex;align-items:center;gap:11px;font-size:21px;font-weight:700;letter-spacing:-.8px}
+.studio-mark {width:35px;height:35px;display:inline-flex;align-items:flex-end;justify-content:center;
+  gap:3px;padding:8px 6px;border-radius:10px;background:#c7eba1;transform:rotate(-4deg)}
+.studio-mark i {display:block;width:4px;background:#284a32;border-radius:2px}
+.studio-mark i:nth-child(1){height:7px}.studio-mark i:nth-child(2){height:13px}.studio-mark i:nth-child(3){height:19px}
+main {max-width:1348px;padding:0 24px 24px}
+html:root[data-theme] nav {margin:0;gap:4px;border-bottom:1px solid var(--edge);padding:9px 0 0}
+html:root[data-theme] nav button {color:var(--soft);border:0;border-radius:0;padding:11px 13px 13px;background:transparent;border-bottom:2px solid transparent}
+html:root[data-theme] nav button:hover {color:var(--ink);background:var(--raised)}
+html:root[data-theme] nav button.active {color:var(--mint);background:transparent;border-color:var(--mint)}
+.workspace-heading {display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:23px 0 16px}
+.workspace-heading h1 {font:500 clamp(29px,3.3vw,45px)/1.04 Georgia,'Times New Roman',serif;letter-spacing:-1.5px}
+#statementRange {font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+html:root[data-theme] #cards {gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:13px;overflow:hidden}
+html:root[data-theme] #cards .card {border:0;border-radius:0;padding:15px 18px;min-width:0;background:var(--surface)}
+html:root[data-theme] #cards .card span {color:var(--soft);font-size:12px}
+#cards .card strong {font-size:clamp(20px,2.15vw,30px);font-weight:620;letter-spacing:-1px}
+#cards .card:nth-child(2) strong {color:var(--debit)}
+#cards .card:nth-child(3) strong {color:var(--credit)}
+#cards .progress {height:3px;margin-top:7px;background:var(--edge)}
+#cards .progress div {background:var(--mint)}
+html:root[data-theme] .status {font-size:11px;color:var(--soft);margin:8px 0 11px;min-height:1em}
+html:root[data-theme] .panel, html:root[data-theme] .card {background:var(--surface);border-color:var(--edge)}
+html:root[data-theme] .panel {padding:clamp(14px,2vw,25px);border-radius:14px}
+html:root[data-theme] .watch-panel {background:var(--canvas);border-color:var(--edge);border-radius:12px}
+html:root[data-theme] .panel h2 {font-size:20px;letter-spacing:-.55px}
+html:root[data-theme] :is(.muted,footer,.watch-panel .toolbar label,.analysis-controls label,.ruleform label,.cash-legend,.card span) {color:var(--soft)}
+html:root[data-theme] :is(button,input,select) {background-color:var(--control);color:var(--ink);border-color:var(--edge)}
+html:root[data-theme] button:hover {background-color:var(--tint)}
+html:root[data-theme] button.primary {background:var(--mint);border-color:var(--mint);color:var(--accent-ink)}
+html:root[data-theme] button.primary:hover {filter:brightness(.92)}
+html:root[data-theme] .danger {color:var(--debit)}
+html:root[data-theme] :is(.group-toggle,.category-link,.cell-button) {background:transparent}
+html:root[data-theme] :is(.group-toggle,.cash-panel summary) {color:var(--mint)}
+html:root[data-theme] :is(th,.analysis-table th:first-child) {background:var(--raised);color:var(--soft)}
+html:root[data-theme] :is(td,.detail-scroll,.subgroups,.subgroup,.cash-panel) {border-color:var(--edge)}
+html:root[data-theme] .analysis-table td:first-child {background:var(--surface)}
+html:root[data-theme] .analysis-table :is(.parent-row,tfoot tr) td {background:var(--tint)}
+html:root[data-theme] .cash-heading {align-items:center}
+.cash-heading>div {margin-right:auto}
+html:root[data-theme] .cash-panel {padding-bottom:14px;margin-bottom:20px}
+.cash-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,22%);align-items:stretch;gap:16px;margin:10px 0}
+.plot {min-width:0}
+.cash-chart svg {min-width:510px;max-height:300px}
+.cash-chart .month-hit {cursor:pointer}
+.cash-chart .month-hit[aria-pressed="true"] {fill:var(--credit);fill-opacity:.075;stroke:var(--credit);stroke-opacity:.45;stroke-width:1}
+.cash-chart .month-hit:focus-visible {stroke:var(--mint);stroke-opacity:1;stroke-width:2}
+html:root[data-theme] .month-focus {border-radius:12px;padding:16px 17px;background:var(--tint);border:1px solid var(--edge);align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.month-focus[hidden] {display:none!important}
+.month-focus label {font-size:12px;font-weight:650;color:var(--soft)}
+html:root[data-theme] #focusMonth {font:500 23px/1.15 Georgia,serif;background-color:transparent;border:0;border-bottom:1px solid var(--edge);border-radius:0;padding:3px 4px 5px 0;width:100%}
+html:root[data-theme] #focusMonth option {background:var(--surface);color:var(--ink)}
+.focus-metric,.focus-payee {display:grid;gap:3px;max-width:100%;padding-top:7px}
+.month-focus :is(.focus-metric,.focus-payee)>span,.focus-payee small {font-size:11px;color:var(--soft)}
+.focus-metric strong {font-size:clamp(19px,1.7vw,24px);letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.focus-metric strong[data-direction=up]{color:var(--credit)}.focus-metric strong[data-direction=down]{color:var(--debit)}
+.focus-payee strong {font-size:16px}
+.focus-payee small {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html:root[data-theme] #focusOpen {background:transparent;border:0;border-top:1px solid var(--edge);border-radius:0;margin-top:auto;padding:10px 0 0;color:var(--mint);text-align:left;width:100%;font-size:12px}
+html:root[data-theme] .cash-details summary {font-size:12px}
+html:root[data-theme] #analysisMatrix {border:1px solid var(--edge);border-radius:8px}
+html:root[data-theme] footer {font-size:11px;line-height:1.55}
+@media(max-width:850px) {
+ .cash-layout{grid-template-columns:1fr}
+ html:root[data-theme] .month-focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 16px;padding:12px 14px;align-items:start}
+ .month-focus label{grid-column:1;grid-row:1} #focusMonth{grid-column:1;grid-row:2}
+ .focus-metric,.focus-payee{grid-row:1/span 2;padding:0}.focus-metric{grid-column:2}.focus-payee{grid-column:3}
+ html:root[data-theme] #focusOpen{grid-column:1/-1;width:auto;margin-top:5px;padding-top:6px}
+}
+@media(max-width:650px){
+ html:root[data-theme] header{padding:11px 14px;gap:9px} .identity{font-size:18px}
+ html:root[data-theme] header .actions {gap:5px} html:root[data-theme] header button {font-size:11px;padding:7px}
+ main{padding:0 10px 16px}
+ html:root[data-theme] nav {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:0} html:root[data-theme] nav button{white-space:nowrap;font-size:12px;padding:10px}
+ .workspace-heading{padding:17px 0 12px}
+ html:root[data-theme] #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:root[data-theme] #cards .card{padding:10px 12px}
+ .cash-chart svg{min-width:450px}
+ .cash-heading>label{font-size:11px}
+ html:root[data-theme] .month-focus{gap:6px 10px}
+ html:root[data-theme] #focusMonth{font-size:17px}.focus-metric strong{font-size:16px}.focus-payee strong{font-size:14px}
+}
+
+
+html:root[data-theme] :is(.analysis-table,.watch-table) :is(.category-link,.cell-button) { border:0; background:none; }
+html:root[data-theme] .month-focus[hidden] {display:none}
+
+.focus-category small {white-space:normal;overflow-wrap:anywhere}
+@media (min-width:651px) and (max-width:850px) {
+  html:root[data-theme] .month-focus {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .month-focus .focus-category {grid-column:4}
+}
+@media (max-width:650px) {
+  html:root[data-theme] .month-focus {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px}
+  .month-focus .focus-payee {grid-column:1;grid-row:3}
+  .month-focus .focus-category {grid-column:2;grid-row:3}
+}
+
+.phone-state {margin:0 0 10px;color:var(--soft);font-size:12px}
+#offlineState[data-ready=true]::before {content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--credit)}
+#welcome {margin-bottom:12px} #welcome p {max-width:48ch;line-height:1.5}
+#welcome details {margin-top:14px;color:var(--soft)} #welcome[hidden],body.empty-analysis :is(#analysis,#cards){display:none}
+@media(display-mode:standalone){#installTip{display:none}}
+@media(max-width:700px){
+  html:root[data-theme] :is(input:not([type=checkbox]),select){font-size:16px}
+  html:root[data-theme] header button, nav button,#chooseFirst {min-height:40px}
+  .ruleform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  footer{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+</style></head><body><header><div class="identity"><span class="studio-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Expense Studio</span></div><div class="actions"><button type="button" id="themeToggle" aria-pressed="true">Dark theme</button><button id="upload" class="primary" disabled>Open statement</button><button id="backup" title="Export category rules and transaction exceptions as JSON">Back up rules</button><input type="file" id="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" class="hide"><input type="file" id="masterFile" accept=".json" class="hide"></div></header><main><nav aria-label="Workspace"><button data-tab="analysis" class="active">Analysis</button><button data-tab="groups">Classify groups</button><button data-tab="master">Category master</button><button data-tab="transactions">Transactions</button><button data-tab="exceptions">Exception master</button><button data-tab="summary">Summary</button></nav>
+<div class="workspace-heading"><h1 id="workspaceTitle">Financial overview</h1><span id="statementRange"></span></div>
+<div class="phone-state"><span id="offlineState" role="status">Preparing offline access…</span></div>
+<section id="welcome" class="panel" hidden><h2>Open your first statement</h2><p>Choose an Excel workbook or CSV from iCloud Drive or On My iPhone. Your transactions are saved on this device.</p><button type="button" id="chooseFirst" class="primary" disabled>Browse Files</button><p class="muted">For iCloud Drive, tap Browse in the file picker. To import offline, download the file in Files first.</p>
+<details id="rulesSetup"><summary>Bring rules from iCloud Drive</summary>
+<p>If you already have an expense-masters.json backup, choose it from Files to restore your category rules and transaction exceptions.</p>
+<button type="button" id="restoreFirstRules">Choose rules backup</button>
+</details>
+<details id="installTip"><summary>Install on iPhone</summary><p>In Safari, tap Share → Add to Home Screen. Open the new icon once while connected and wait for “Ready offline” before importing.</p></details></section>
+<div class="cards" id="cards"></div><div class="status" id="status" role="status"></div>
+
+<section id="groups" class="panel hide"><h2>Recurring narration groups</h2><div class="muted">Suggested groups are based on extracted payee text, not spending categories. Debit and credit are kept separate. Expand a narration to see detailed recurring patterns (such as UPI payment handles). Save separate rules for each pattern or expand it to view transactions and create exceptions.</div><div class="toolbar"><input type="search" id="search" placeholder="Search group, original narration or category"><select id="direction"><option value="all">All flows</option><option value="Debit">Debit only</option><option value="Credit">Credit only</option></select><select id="state"><option value="all">All groups</option><option value="unclassified">Unclassified only</option><option value="classified">Classified only</option></select><select id="sort"><option value="count">Most transactions</option><option value="amount">Largest amount</option><option value="name">Group A–Z</option></select></div>
+<div class="toolbar" style="background:var(--toolbar);padding:10px;border-radius:7px"><span id="selection">0 selected</span><input id="bulkCategory" list="categories" placeholder="Type your category"><button class="primary" id="bulkApply">Assign selected groups</button><button id="clearSelection" class="small">Clear selection</button><span class="right muted">Select related groups to use the same category</span></div>
+<datalist id="categories"></datalist><datalist id="subcategories"></datalist><div class="tablewrap"><table><thead><tr><th><input type="checkbox" id="selectPage" aria-label="Select visible groups"></th><th>Common narration / payee</th><th>Flow</th><th class="num">Count</th><th class="num">Amount (₹)</th><th>Category / action</th><th></th></tr></thead><tbody id="groupRows"></tbody></table></div><div class="pager"><span class="muted" id="pageInfo"></span><button id="prev" class="small">Previous</button><button id="next" class="small">Next</button></div></section>
+<section id="master" class="panel hide"><h2>Category master</h2><p class="muted">Priority: transaction exception > custom rule scoped to a payee (longest matching text first) > exact detailed narration > common payee rule > legacy contains rule. Older contains rules keep their previous order. Narration groups are independent of expense categories.</p><div class="ruleform"><div><label for="pattern">Common text in original narration</label><input id="pattern" placeholder="e.g. NETFLIX"></div><div><label for="ruleDir">Flow</label><select id="ruleDir"><option>Debit</option><option>Credit</option><option value="all">Both</option></select></div><div><label for="ruleCat">Your category</label><input id="ruleCat" list="categories" placeholder="e.g. Subscriptions"></div><button id="addRule" class="primary">Preview & add</button></div><div id="preview" class="hide note"></div><div class="toolbar"><button id="importMaster">Import master JSON</button><button id="csvMaster">Export master CSV</button><button id="clearMaster" class="danger right">Clear master</button></div><div class="tablewrap"><table><thead><tr><th>Priority / type</th><th>Pattern</th><th>Flow</th><th>Category (editable)</th><th class="num">Matches</th><th>Action</th></tr></thead><tbody id="masterRows"></tbody></table></div></section>
+<section id="transactions" class="panel hide"><h2>Transaction drill-down</h2><p class="muted">Filter by effective category or search the original narration. An exception applies only to that transaction, not its narration group.</p><div class="toolbar"><select id="txCategory"></select><select id="txMonth" aria-label="Transaction month"></select><select id="txBank" aria-label="Transaction bank"></select><select id="txFlow" aria-label="Transaction flow"><option value="all">All flows</option><option value="debit">Debit only</option><option value="credit">Credit only</option></select><input type="search" id="txSearch" placeholder="Search narration, bank, date or category"><select id="txState"><option value="all">All transactions</option><option value="exception">Exceptions only</option><option value="default">No exception</option></select></div><div class="toolbar"><span id="txCount" class="muted"></span><input id="txBulkCat" list="categories" placeholder="Exception category"><button id="txBulk" class="primary">Override selected</button><button id="txReset">Reset selected</button></div><div id="txDayNotice" class="note hide"><span id="txDayText"></span><button id="txClearDay" class="small">Show full month</button></div><div class="tablewrap"><table class="txlist"><thead><tr><th><input type="checkbox" id="txSelectAll" aria-label="Select visible transactions"></th><th>Date / bank</th><th>Original narration</th><th class="num">Debit (₹)</th><th class="num">Credit (₹)</th><th>Group default</th><th>Effective category / exception</th></tr></thead><tbody id="txRows"></tbody></table></div><div class="pager"><span id="txPageInfo" class="muted"></span><button id="txPrev" class="small">Previous</button><button id="txNext" class="small">Next</button></div></section>
+<section id="exceptions" class="panel hide"><h2>Transaction exception master</h2><p class="muted">These transaction-specific rules take priority over the Category Master. Resetting an exception returns the transaction to its current group default. Unmatched entries are retained for future imports.</p><div class="toolbar"><button id="exceptionCsv">Export exception master CSV</button><button id="exceptionBackup">Export both masters JSON</button><button id="exceptionImport">Import master JSON</button></div><div class="tablewrap"><table class="txlist"><thead><tr><th>Date / bank</th><th>Original narration</th><th class="num">Amount (₹)</th><th>Current default</th><th>Exception category</th><th>Status / action</th></tr></thead><tbody id="exceptionRows"></tbody></table></div></section>
+<section id="summary" class="panel hide"><h2>Category totals</h2><p class="muted">Click a category to drill down into its transactions. These are bank cash flows, not verified expenses. Self Transfer is excluded by default from this summary; all other transactions remain in their assigned categories.</p><div class="toolbar"><label><input type="checkbox" id="excludeSelfSummary" checked> Exclude Self Transfer (all analysis)</label><button class="primary" id="exportTx">Export classified transactions CSV</button></div><div class="tablewrap"><table><thead><tr><th>Category</th><th class="num">Transactions</th><th class="num">Debit (₹)</th><th class="num">Credit (₹)</th></tr></thead><tbody id="summaryRows"></tbody></table></div></section>
+<section id="analysis" class="panel"><div class="cash-panel"><div class="cash-heading"><div><h2>Monthly cash flow</h2><p class="muted">Select a month on the chart to explore its activity.</p></div><label class="muted"><input type="checkbox" id="excludeSelf" checked> Exclude Self Transfer (all analysis)</label><label class="muted">Line series <select id="balanceMode"><option value="closing">Closing bank balance</option><option value="net">Net monthly cash flow (credit − debit)</option></select></label></div><div class="cash-layout"><div class="plot"><div id="cashLegend" class="cash-legend"></div><div id="cashChart" class="cash-chart" role="group" aria-label="Monthly debit, credit and balance chart. Select a month to update Month in focus."></div></div>
+<aside class="month-focus" aria-label="Month in focus">
+  <label for="focusMonth">Month in focus</label>
+  <select id="focusMonth"></select>
+  <div class="focus-metric"><span>Net cash flow</span><strong id="focusNet"></strong></div>
+  <div class="focus-payee"><span>Largest debit</span><strong id="focusDebit"></strong><small id="focusPayee"></small></div>
+  <div class="focus-payee focus-category"><span>Largest debit category</span><strong id="focusCategoryAmount"></strong><small id="focusCategoryName"></small></div>
+  <button type="button" id="focusOpen"></button>
+</aside></div><div id="cashTooltip" class="cash-tooltip hide" role="tooltip"></div><details class="cash-details"><summary>Monthly figures and statement coverage</summary><p id="cashNote" class="muted"></p><div class="tablewrap"><table><thead><tr><th>Month</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Net cash flow</th><th class="num">Closing balance*</th></tr></thead><tbody id="cashRows"></tbody></table></div><p id="cashCoverage" class="muted"></p></details></div><h2>Monthly category analysis</h2><p class="muted">Expand a category to see its subcategories. Select an amount to view the transactions.</p><div class="toolbar analysis-controls"><label>Flow<select id="analysisFlow"><option value="debit">Debit / outflow</option><option value="credit">Credit / inflow</option></select></label><label>Bank<select id="analysisBank"></select></label><label>Categories<select id="analysisScope"><option value="all">All categories</option><option value="classified">Classified only</option></select></label><label>Analysis level<select id="analysisLevel"><option value="category">Category (expandable)</option><option value="subcategory">Subcategory detail</option></select></label><label>Sort categories<select id="analysisSort"><option value="amount">Largest total first</option><option value="name">A–Z</option></select></label><button id="analysisExport" class="right primary">Export analysis CSV</button></div><details><summary>Exclude selected categories from this analysis</summary><p class="muted">Exclude other categories such as investments to analyse spending. These additional exclusions affect the category matrix and watchlist, not the bank cash flow chart. Self Transfer is controlled by the checkbox above.</p><div id="analysisExclude" class="toolbar"></div></details><div class="tablewrap"><table class="analysis-table" id="analysisMatrix"><thead id="analysisHead"></thead><tbody id="analysisRows"></tbody><tfoot id="analysisFoot"></tfoot></table></div><div id="analysisKpis" class="cards analysis-kpis"></div><p id="analysisNote" class="muted"></p><section class="watch-panel" aria-labelledby="watchTitle"><h2 id="watchTitle">Spending trend watchlist · average monthly change</h2><p class="muted">Compare a selected range of months, ranked by average monthly change in rupees or percentage. Uses final categories, selected banks, flow and category exclusions above. Exclude transfers, loan payments or investments if you want to isolate living expenses.</p><div class="toolbar"><label>From month<select id="watchStart"></select></label><label>To month<select id="watchMonth"></select></label><label>Period<select id="watchPeriod"><option value="auto">Automatic / comparable period</option><option value="full">All recorded dates</option><option value="matched">Same days in every month</option></select></label><label>Show<select id="watchDirection"><option value="up">Largest increases</option><option value="down">Largest decreases</option><option value="all">All changes</option></select></label><label>Rank by<select id="watchRank"><option value="value">Average change (₹)</option><option value="percent">Average change (%)</option></select></label><label>Limit<select id="watchLimit"><option value="10">Top 10</option><option value="20">Top 20</option><option value="all">All categories</option></select></label></div><p class="muted" id="watchNote"></p><div id="watchKpis" class="cards"></div><div class="watch-legend"><span><i style="background:var(--increase)"></i>Increase</span><span><i style="background:var(--decrease)"></i>Decrease</span><span>New = no valid previous-month base</span></div><div class="tablewrap"><table class="watch-table"><thead id="watchHead"></thead><tbody id="watchRows"></tbody></table></div><p class="muted">Click the first or last month amount to review transactions. Average monthly change (₹) is the arithmetic mean of successive monthly differences. Average monthly change (%) is the mean of successive percentage changes only where the previous month is positive. The valid-pair count is shown; the percentage can be volatile for small or intermittent expenses. A month with no recorded expense is treated as zero. Categories with no valid percentage are omitted when ranked by percentage; switch to rupee ranking to see them. The mini trend shows each monthly amount. Rounded for display only.</p></section></section><footer><details><summary>Back up or restore rules with iCloud Drive</summary>
+<p>Rule edits are saved on this device. To update your iCloud copy, tap <strong>Back up rules</strong> and save <strong>expense-masters.json</strong> beside your workbook in Files → iCloud Drive. If it downloads to Downloads, move it to your folder in Files. Replace the older copy when you are ready.</p>
+<p>To restore a backup, open <strong>Category master → Import master JSON</strong> and select the file. The backup includes your transaction exceptions.</p></details></footer></main>
+<script src="./phone.js"></script><script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}), norm=s=>String(s??'').replace(/\s+/g,' ').trim().toUpperCase(), storeKey='expense-iphone-rules:' + new URL('.',location.href).pathname, PAGE=40;
+const themeToggle = $('themeToggle');
+themeToggle.setAttribute('aria-pressed', initialTheme === 'dark');
+themeToggle.onclick = () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(theme);
+  themeToggle.setAttribute('aria-pressed', theme === 'dark');
+  try { localStorage.setItem(themeKey, theme); } catch {}
+};
+let rows=[], rules=[], exceptions=new Map(), txPage=0, txSelected=new Set(), txFilter="all", txIndex=new Map(), selected=new Set(), expanded=new Set(), groupSelections=new Map(), page=0, tab='analysis', pending=null;
+const SEP=' › ';
+function splitCat(v){let s=String(v||''),i=s.indexOf(SEP);return i<0?[s,'']:[s.slice(0,i),s.slice(i+SEP.length)]}
+function joinCat(c,sub){c=String(c||'').trim().replaceAll(SEP,' / ');sub=String(sub||'').trim().replaceAll(SEP,' / ');return c?(sub?c+SEP+sub:c):''}
+function recordIn(x){return {...x,category:typeof x.subcategory==='string'?joinCat(x.category,x.subcategory):x.category}}
+function recordOut(x){let [category,subcategory]=splitCat(x.category);return {...x,category,subcategory}}
+function catPair(value='',hint='Category'){let wrap=el('span',undefined,'cat-pair'),c=el('input'),sub=el('input');[c.value,sub.value]=splitCat(value);c.placeholder=hint;sub.placeholder='Subcategory (optional)';c.setAttribute('list','categories');sub.setAttribute('list','subcategories');c.setAttribute('aria-label',hint);sub.setAttribute('aria-label','Subcategory');wrap.append(c,sub);return {wrap,c,sub,get value(){return joinCat(c.value,sub.value)}}}
+function staticPair(id){let old=$(id),p=catPair(old.value,old.placeholder||'Category');old.removeAttribute('list');old.type='hidden';old.after(p.wrap);Object.defineProperty(old,'value',{get:()=>p.value,set:v=>{[p.c.value,p.sub.value]=splitCat(v)}})}
+function parentKey(v){return v?'parent:'+splitCat(v)[0]:'unclassified'}
+function leafKey(v){return v?'cat:'+v:'unclassified'}
+function analysisKey(v){return $('analysisLevel').value==='subcategory'?leafKey(v):parentKey(v)}
+function isSelfTransfer(v){return norm(splitCat(v)[0])==='SELF TRANSFER'}
+function excludedSelf(v){return $('excludeSelf').checked&&isSelfTransfer(v)}
+function excludedCategory(v){return excludedSelf(v)||analysisExcluded.has(parentKey(v))||analysisExcluded.has(leafKey(v))}
+function status(s){$('status').textContent=s}
+function el(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(text,fn,cls='small'){let e=el('button',text,cls);e.onclick=fn;return e}
+function td(tr,text,cls){let e=el('td',text,cls);tr.append(e);return e}
+function merchant(r){let s=norm(r.text), m;
+ // Specific payee positions in the actual bank formats. Preserve meaningful digits in names.
+ if((m=s.match(/\bUPI\/(?:DR|CR)\/\d+\/([^/]+)/)))return norm(m[1]);
+ if((m=s.match(/^UPI-([^-]+)/)))return norm(m[1]);
+ if((m=s.match(/^IMPS-\d+-([^-]+)/)))return norm(m[1]);
+ if((m=s.match(/^NEFT\s+(?:CR|DR)-[^-]+-([^-]+)/)))return norm(m[1]);
+ if(/^UPI ATM WITHDRAWAL:|^NWD-/.test(s))return 'ATM WITHDRAWAL';
+ if(/^SALARY\b/.test(s))return 'SALARY';if(/^OFFCYCLE\b/.test(s))return 'OFFCYCLE';if(/^BONUS\b|^BONUS\d/.test(s))return 'BONUS';
+ if(/^INTEREST PAID TILL|^SBINT FOR THE PERIOD|^INTERES\s*T CREDIT/.test(s))return 'BANK INTEREST';
+ if(/^ACH D-\s*CTRAZORPAY-CAPITALFLO/.test(s))return 'ACH D / RAZORPAY CAPITALFLO';
+ if((m=s.match(/^ACH D-\s*([^-]+)/)))return 'ACH D / '+norm(m[1]);
+ if(/^SI\d+/.test(s))return s.replace(/^(SI\d+).*/,'$1');
+ if((m=s.match(/^(\d+)\s*-.*DRAWDOWN FROM CASA/)))return 'DRAWDOWN '+m[1];
+ if((m=s.match(/^DRAWDOWN FAILURE CHARGES:(\d+)/)))return 'DRAWDOWN FAILURE CHARGES '+m[1];
+ if(/^REV:EXCESS SMS SC/.test(s))return 'SMS CHARGES REVERSAL';
+ if(/^POS\s/.test(s)){let z=s.match(/^POS\s+\S+\s+\d+\s+\d{2}[A-Z]{3}\d{2}\s+\d{2}:\d{2}:\d{2}\s+\d+\s+(.+)/);if(z)return 'POS / '+z[1]}
+ return s;}
+function flow(r){return r.debit&&r.credit?'Both':r.debit?'Debit':'Credit'}
+function key(r){return flow(r)+'|'+merchant(r)}
+// Stable detailed UPI signature: retain the payment handle, omit reference, timestamp and bank routing suffix.
+function detailSignature(r){let s=norm(r.text),m;if((m=s.match(/^UPI-[^-]+-(.+?@[A-Z0-9.]+)(?=-[A-Z]{4}[A-Z0-9]{7}(?:-|$)|-\d{8,}(?:-|$)|$)/)))return m[1];if((m=s.match(/\bUPI\/(?:DR|CR)\/\d+\/[^/]+\/[^/]+\/([^/]*@[^/]+)\//)))return norm(m[1]);return ''}
+function detailKey(r){let d=detailSignature(r);return d?JSON.stringify([key(r),d]):''}
+function matches(rule,r){if(rule.type==='exact')return rule.pattern===key(r);if(rule.type==='detail')return !!detailKey(r)&&rule.pattern===detailKey(r);if(rule.type==='scoped')return rule.parent===key(r)&&norm(r.text).includes(rule.pattern);return (rule.flow==='all'||rule.flow===flow(r))&&norm(r.text).includes(rule.pattern)}
+function winningRule(r){return rules.filter(x=>x.type==='scoped'&&matches(x,r)).sort((a,b)=>b.pattern.length-a.pattern.length)[0]||rules.find(x=>x.type==='detail'&&matches(x,r))||rules.find(x=>x.type==='exact'&&matches(x,r))||rules.find(x=>x.type==='contains'&&matches(x,r))}
+function defaultCategory(r){return winningRule(r)?.category||''}
+function ruleName(r){if(r.type==='detail'){try{let [p,d]=JSON.parse(r.pattern);return p.slice(p.indexOf('|')+1)+' / '+d}catch(e){return r.pattern}}if(r.type==='scoped')return r.parent.slice(r.parent.indexOf('|')+1)+' / '+r.pattern;return r.type==='exact'?r.pattern.slice(r.pattern.indexOf('|')+1):r.pattern}
+function upsertRule(r){rules=rules.filter(x=>!(x.type===r.type&&x.pattern===r.pattern&&(r.type!=='scoped'||x.parent===r.parent)));rules.push(r);save();render()}
+
+function canonicalDate(v){let s=String(v??'').trim(),m=s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4}|\d{2})(.*)$/);if(m)return (m[3].length===2?'20'+m[3]:m[3])+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')+norm(m[4]);return s.replace('T',' ').trim()}
+function txKey(r){return JSON.stringify([norm(r.bank),canonicalDate(r.date),norm(r.text),Math.round(Number(r.debit)*100),Math.round(Number(r.credit)*100)])}
+function indexRows(){txIndex=new Map();for(let r of rows){let k=txKey(r);if(!txIndex.has(k))txIndex.set(k,[]);txIndex.get(k).push(r)}}
+function unique(r){return txIndex.get(txKey(r))?.length===1}
+function override(r){return unique(r)?exceptions.get(txKey(r))?.category||'':''}
+function classify(r){return override(r)||defaultCategory(r)}
+function snapshot(r){return {bank:r.bank,date:r.date,text:r.text,debit:r.debit,credit:r.credit}}
+function setOverride(r,cat){cat=cat.trim();if(!cat)return status('Enter an exception category.');if(!unique(r))return status('Identical transaction records cannot be safely distinguished; no exception saved.');exceptions.set(txKey(r),{key:txKey(r),category:cat,transaction:snapshot(r)});save();render()}
+function resetOverride(r){if(!unique(r))return status('Ambiguous transaction identity. Reset from Exception Master instead.');exceptions.delete(txKey(r));save();render()}
+function validException(x){return x&&typeof x.key==='string'&&typeof x.category==='string'&&x.category.trim()&&x.transaction&&typeof x.transaction.bank==='string'&&typeof x.transaction.date==='string'&&typeof x.transaction.text==='string'&&Number.isFinite(x.transaction.debit)&&Number.isFinite(x.transaction.credit)&&txKey(x.transaction)===x.key}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(rules.map(recordOut)));localStorage.setItem(storeKey+'-exceptions',JSON.stringify([...exceptions.values()].map(recordOut)));status('Both masters saved in this browser. Export a JSON backup for portability.')}catch(e){status('Browser storage is unavailable. Export your master JSON before closing.')}}
+try{let v=JSON.parse(localStorage.getItem(storeKey)||'[]');if(Array.isArray(v))rules=v.filter(validRule).map(recordIn)}catch(e){}
+try{let v=JSON.parse(localStorage.getItem(storeKey+'-exceptions')||'[]');if(Array.isArray(v))exceptions=new Map(v.filter(validException).map(x=>[x.key,recordIn(x)]))}catch(e){}
+indexRows();
+function validDetailPattern(p){try{let a=JSON.parse(p);return Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==='string'&&x.length>0)&&a[0].includes('|')}catch(e){return false}}
+function validRule(x){return x&&['exact','contains','detail','scoped'].includes(x.type)&& (x.type!=='scoped'||typeof x.parent==='string'&&x.parent.includes('|')) && (x.type!=='detail'||validDetailPattern(x.pattern))&&typeof x.pattern==='string'&&x.pattern.trim()&&typeof x.category==='string'&&x.category.trim()&&['Debit','Credit','Both','all'].includes(x.flow)}
+function groupData(){let map=new Map;for(let r of rows){let k=key(r);if(!map.has(k))map.set(k,{k,name:merchant(r),flow:flow(r),rows:[],amount:0});let g=map.get(k);g.rows.push(r);g.amount+=r.debit+r.credit}return [...map.values()].map(g=>{let c=[...new Set(g.rows.map(classify))];g.category=c.length===1?c[0]:'Mixed';let d=[...new Set(g.rows.map(defaultCategory))];g.default=rules.find(x=>x.type==='exact'&&x.pattern===g.k)?.category||'';g.exceptions=g.rows.filter(r=>override(r)).length;g.complete=!c.includes('');return g})}
+function assign(keys,cat){cat=cat.trim();if(!cat||!keys.length)return status('Select a group and enter a category name.');for(let k of keys){rules=rules.filter(r=>!(r.type==='exact'&&r.pattern===k));rules.push({type:'exact',pattern:k,flow:k.split('|')[0],category:cat})}selected.clear();save();render()}
+const workspaceTitles = {
+  analysis: 'Financial overview', groups: 'Classify groups', master: 'Category rules',
+  transactions: 'Transactions', exceptions: 'Transaction exceptions', summary: 'Category summary'
+};
+
+function renderWorkspaceHeading() {
+  $('workspaceTitle').textContent = workspaceTitles[tab];
+  const months = monthsFor(rows).filter(month => month !== 'Undated');
+  const range = months.length > 1 ? monthLabel(months[0]) + ' – ' + monthLabel(months.at(-1)) : months.length ? monthLabel(months[0]) : '';
+  const banks = bankList();
+  $('statementRange').textContent = [range, banks.length + (banks.length === 1 ? ' bank' : ' banks')].filter(Boolean).join('  ·  ');
+  for (const button of document.querySelectorAll('nav button')) {
+    if (button.dataset.tab === tab) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+}
+function renderCards(){renderWorkspaceHeading();let d=0,c=0,n=0;for(let r of rows){let cat=classify(r);if(tab!=='analysis'||!excludedSelf(cat)){d+=r.debit;c+=r.credit}if(cat)n++}let a=[['Transactions',rows.length.toLocaleString('en-IN')],[(tab==='analysis'&&$('excludeSelf').checked?'Adjusted debit (₹)':'Gross debit (₹)'),tab==='analysis'?afmt(d):fmt(d)],[(tab==='analysis'&&$('excludeSelf').checked?'Adjusted credit (₹)':'Gross credit (₹)'),tab==='analysis'?afmt(c):fmt(c)],['Classified',n+' / '+rows.length]];$('cards').replaceChildren(...a.map(([l,v],i)=>{let e=el('div',undefined,'card');e.append(el('span',l),el('strong',v));if(i===3){let p=el('div',undefined,'progress'),b=el('div');b.style.width=(rows.length?n/rows.length*100:0)+'%';p.append(b);e.append(p)}return e}));let paths=[...rules.map(r=>r.category),...[...exceptions.values()].map(r=>r.category)];for(let [id,i] of [['categories',0],['subcategories',1]])$(id).replaceChildren(...[...new Set(paths.map(x=>splitCat(x)[i]).filter(Boolean))].sort().map(c=>{let e=el('option');e.value=c;return e}))}
+function visibleGroups(){let s=norm($('search').value),d=$('direction').value,f=$('state').value,sort=$('sort').value;return groupData().filter(g=>(d==='all'||g.flow===d)&&(f==='all'||(f==='unclassified'?(!g.complete||expanded.has(g.k)):g.complete))&&(!s||norm(g.name+' '+g.category).includes(s)||g.rows.some(r=>norm(r.text).includes(s)))).sort((a,b)=>sort==='count'?b.rows.length-a.rows.length||b.amount-a.amount:sort==='amount'?b.amount-a.amount:a.name.localeCompare(b.name))}
+function updateSelection(){ $('selection').textContent=selected.size+' selected';$('bulkApply').disabled=!selected.size;let shown=visibleGroups().slice(page*PAGE,(page+1)*PAGE);$('selectPage').checked=shown.length>0&&shown.every(g=>selected.has(g.k));$('selectPage').indeterminate=shown.some(g=>selected.has(g.k))&&!$('selectPage').checked}
+function toggleGroup(k){expanded.has(k)?expanded.delete(k):expanded.add(k);renderGroups()}
+function groupDetail(g,dc){
+  let selection=groupSelections.get(g.k)||new Set();groupSelections.set(g.k,selection);
+  let valid=g.rows.filter(unique);let validKeys=new Set(valid.map(txKey));for(let k of selection)if(!validKeys.has(k))selection.delete(k);
+  let title=el('div',undefined,'detail-heading');title.append(el('strong',g.name+' - '+g.rows.length+' transactions'),el('span',g.exceptions+' exception(s)','tag exception-tag'),el('span','Original narration, debit, credit and final category are shown below.','muted'));
+  let masterBtn=btn('Open exception master',()=>switchTab('exceptions'),'small exception-nav');title.append(masterBtn);dc.append(title);
+  let bulk=el('div',undefined,'toolbar group-bulk'),count=el('span'),category=catPair('','Exception category for selected');
+  let apply=btn('Save selected exceptions',()=>{let cat=category.value.trim();if(!cat)return status('Enter an exception category.');for(let r of valid)if(selection.has(txKey(r)))exceptions.set(txKey(r),{key:txKey(r),category:cat,transaction:snapshot(r)});selection.clear();save();render()},'primary small');
+  let reset=btn('Reset selected',()=>{for(let k of selection)exceptions.delete(k);selection.clear();save();render()},'small');
+  bulk.append(count,category.wrap,apply,reset,el('span','Only selected transactions change; group default remains unchanged.','muted'));dc.append(bulk);
+  let wrap=el('div',undefined,'detail-scroll'),table=el('table',undefined,'group-detail-table'),head=el('tr');let all=el('input');all.type='checkbox';all.setAttribute('aria-label','Select all transactions in '+g.name);let th=el('th');th.style.width='4%';th.append(all);head.append(th);
+  for(let [t,w] of [['Date','11%'],['Bank','8%'],['Full original narration','31%'],['Debit (INR)','9%'],['Credit (INR)','9%'],['Group default','12%'],['Final category / exception','16%']]){let x=el('th',t);x.style.width=w;head.append(x)}let thead=el('thead');thead.append(head);table.append(thead);let tbody=el('tbody'),checks=[];
+  function update(){count.textContent=selection.size+' selected';apply.disabled=reset.disabled=!selection.size;all.disabled=!valid.length;all.checked=valid.length>0&&valid.every(r=>selection.has(txKey(r)));all.indeterminate=selection.size>0&&!all.checked;for(let [ck,r] of checks)ck.checked=selection.has(txKey(r))}
+  all.onchange=()=>{for(let r of valid)all.checked?selection.add(txKey(r)):selection.delete(txKey(r));update()};
+  for(let r of g.rows){let rr=el('tr');if(override(r))rr.className='has-exception';let ck=el('input');ck.type='checkbox';ck.disabled=!unique(r);ck.setAttribute('aria-label','Select transaction '+r.date+' '+r.text);if(unique(r))checks.push([ck,r]);ck.onchange=()=>{ck.checked?selection.add(txKey(r)):selection.delete(txKey(r));update()};td(rr).append(ck);td(rr,r.date);td(rr,r.bank);td(rr,r.text,'raw');td(rr,r.debit?fmt(r.debit):'-','num');td(rr,r.credit?fmt(r.credit):'-','num');td(rr,defaultCategory(r)||'Unclassified');editCell(td(rr),r);tbody.append(rr)}
+  table.append(tbody);wrap.append(table);dc.append(wrap);update();
+}
+const detailExpanded=new Set();
+function subgroupData(g){let m=new Map();for(let r of g.rows){let d=detailSignature(r),k=detailKey(r)||JSON.stringify([g.k,'']);if(!m.has(k))m.set(k,{k,name:d||'No reliable detailed pattern',signature:d,flow:g.flow,rows:[],amount:0});let a=m.get(k);a.rows.push(r);a.amount+=r.debit+r.credit}return [...m.values()].map(a=>{a.exceptions=a.rows.filter(r=>override(r)).length;let cats=[...new Set(a.rows.map(classify))];a.category=cats.length===1?(cats[0]||'Unclassified'):'Mixed';return a}).sort((a,b)=>b.rows.length-a.rows.length||b.amount-a.amount)}
+function expandedNarration(g,dc){let panel=el('div',undefined,'subgroups');dc.append(panel);panel.append(el('strong','Detailed narration patterns'),el('p','Repeated payment handles are kept separate. Masked or different handles are not automatically merged. A custom rule can match recurring text within this payee and flow.','muted'));
+ let custom=el('div',undefined,'toolbar'),pattern=el('input');pattern.placeholder='Custom recurring text';pattern.style.minWidth='230px';let pair=catPair('','Custom category'),preview=el('div',undefined,'hide custom-preview');let previewBtn=btn('Preview custom rule',()=>{let p=norm(pattern.value),c=pair.value;if(p.length<3||!c)return status('Enter at least 3 characters and a category.');let rule={type:'scoped',parent:g.k,pattern:p,flow:g.flow,category:c};let hit=g.rows.filter(r=>matches(rule,r));preview.classList.remove('hide');preview.replaceChildren(el('strong',hit.length+' matching transactions · ₹'+fmt(hit.reduce((n,r)=>n+r.debit+r.credit,0))),el('p','Custom scoped rules override automatic detailed and parent defaults; longer custom patterns win. Transaction exceptions still take priority.','muted'));for(let r of hit)preview.append(el('p',r.date+' · '+r.bank+' · ₹'+fmt(r.debit+r.credit)+' · '+r.text,'raw'));let b=btn('Save custom rule',()=>upsertRule(rule),'primary');b.disabled=!hit.length;preview.append(b,btn('Cancel',()=>preview.classList.add('hide')))},'small');custom.append(pattern,pair.wrap,previewBtn);panel.append(custom,preview);
+ let subs=subgroupData(g);if(subs.some(a=>a.signature)){for(let a of subs){let item=el('div',undefined,'subgroup'),head=el('div',undefined,'subgroup-head'),open=detailExpanded.has(a.k);let b=btn((open?'▾ ':'▸ ')+a.name,()=>{open?detailExpanded.delete(a.k):detailExpanded.add(a.k);renderGroups()},'group-toggle');b.setAttribute('aria-expanded',String(open));head.append(b,el('span',a.rows.length+' transactions · ₹'+fmt(a.amount),'muted'),el('span',a.category,'tag'));if(a.exceptions)head.append(el('span',a.exceptions+' exception(s)','tag exception-tag'));if(a.signature){let rule=rules.find(r=>r.type==='detail'&&r.pattern===a.k),pair=catPair(rule?.category||'','Detailed category');head.append(pair.wrap,btn('Save detailed rule',()=>{if(!pair.value)return status('Enter a detailed category.');upsertRule({type:'detail',pattern:a.k,flow:a.flow,category:pair.value})}));if(rule)head.append(btn('Remove rule',()=>{rules=rules.filter(r=>r!==rule);save();render()},'small danger'))}item.append(head);if(open){let body=el('div',undefined,'subgroup-body');groupDetail(a,body);item.append(body)}panel.append(item)}}else{panel.append(el('p','No reliable payment handle was extracted. Use the custom rule above or review individual transactions below.','muted'));groupDetail(g,panel)}
+ if(subs.some(a=>a.signature)){let open=detailExpanded.has('all:'+g.k);panel.append(btn(open?'Hide all transactions':'View all '+g.rows.length+' transactions',()=>{open?detailExpanded.delete('all:'+g.k):detailExpanded.add('all:'+g.k);renderGroups()}));if(open)groupDetail(g,panel)}
+}
+function renderGroups(){let groups=visibleGroups();page=Math.max(0,Math.min(page,Math.ceil(groups.length/PAGE)-1));let shown=groups.slice(page*PAGE,(page+1)*PAGE),body=$('groupRows');body.replaceChildren();for(let g of shown){let tr=el('tr');let ck=el('input');ck.type='checkbox';ck.checked=selected.has(g.k);ck.setAttribute('aria-label','Select '+g.name);ck.onchange=()=>{ck.checked?selected.add(g.k):selected.delete(g.k);updateSelection()};td(tr).append(ck);let a=td(tr);let open=expanded.has(g.k),toggle=btn((open?'\u25be ':'\u25b8 ')+g.name,()=>toggleGroup(g.k),'group-toggle');toggle.setAttribute('aria-expanded',String(open));a.append(toggle,el('div',[...new Set(g.rows.map(r=>r.bank))].join(' · '),'muted'));td(tr,g.flow);td(tr,String(g.rows.length),'num');td(tr,fmt(g.amount),'num');let cell=td(tr);if(g.category){cell.append(el('span',g.category,'tag'),document.createElement('br'))}if(g.exceptions)cell.append(el('span',g.exceptions+' exception(s)','tag exception-tag'),document.createElement('br'));let input=catPair(g.default,'Group category');let b=btn('Save default',()=>assign([g.k],input.value),'small');input.wrap.onkeydown=e=>{if(e.key==='Enter')assign([g.k],input.value)};let controls=el('div',undefined,'actions');controls.append(input.wrap,b);cell.append(controls);let expandBtn=btn(open?'Collapse':'Expand ('+g.rows.length+')',()=>toggleGroup(g.k));expandBtn.setAttribute('aria-expanded',String(open));td(tr).append(expandBtn);body.append(tr);if(open){let dt=el('tr',undefined,'detail'),dc=td(dt);dc.colSpan=7;expandedNarration(g,dc);body.append(dt)}}if(!shown.length){let tr=el('tr'),c=td(tr,'No groups match the selected filters.','muted');c.colSpan=7;body.append(tr)}$('pageInfo').textContent=groups.length?`${page*PAGE+1}–${Math.min((page+1)*PAGE,groups.length)} of ${groups.length} groups`:'0 groups';$('prev').disabled=page===0;$('next').disabled=(page+1)*PAGE>=groups.length;updateSelection()}
+
+function renderMaster(){let b=$('masterRows');b.replaceChildren();for(let [i,r] of rules.entries()){let tr=el('tr');td(tr,({exact:'Common payee',detail:'Detailed narration',scoped:'Custom scoped',contains:'Legacy contains'})[r.type]);td(tr,ruleName(r));td(tr,r.flow);let inp=catPair(r.category);td(tr).append(inp.wrap,btn('Save',()=>{if(inp.value){r.category=inp.value;save();render()}else status('Enter a category.')}));td(tr,String(rows.filter(x=>matches(r,x)).length),'num');td(tr).append(btn('Delete',()=>{rules.splice(i,1);save();render()},'small danger'));b.append(tr)}if(!rules.length){let tr=el('tr'),c=td(tr,'No rules yet. Assign a category in Classify groups, or add a contains rule.','muted');c.colSpan=6;b.append(tr)}}
+function renderSummary(){let m=new Map;for(let r of rows){let c=classify(r)||'Unclassified';if(excludedSelf(c))continue;if(!m.has(c))m.set(c,{n:0,d:0,c:0});let x=m.get(c);x.n++;x.d+=r.debit;x.c+=r.credit}let b=$('summaryRows');b.replaceChildren();for(let [k,v] of [...m].sort((a,b)=>b[1].d-a[1].d)){let tr=el('tr');td(tr).append(btn(k,()=>{txDayLimit=null;txFilter=k==='Unclassified'?'unclassified':'cat:'+k;txMonth='all';txBank='all';$('txFlow').value='all';txPage=0;txSelected.clear();$('txSearch').value='';$('txState').value='all';switchTab('transactions')}));td(tr,String(v.n),'num');td(tr,fmt(v.d),'num');td(tr,fmt(v.c),'num');b.append(tr)}}
+function render(){
+  const emptyAnalysis = !rows.length && tab === 'analysis';
+  document.body.classList.toggle('empty-analysis',emptyAnalysis);
+  $('welcome').hidden = !emptyAnalysis;
+  renderCards();if(tab==='analysis')renderAnalysis();if(tab==='groups')renderGroups();if(tab==='master')renderMaster();if(tab==='summary')renderSummary();if(tab==='transactions')renderTransactions();if(tab==='exceptions')renderExceptions()}
+function switchTab(name){tab=name;for(let x of document.querySelectorAll('nav button'))x.classList.toggle('active',x.dataset.tab===tab);for(let s of ['groups','master','transactions','exceptions','summary','analysis'])$(s).classList.toggle('hide',s!==tab);render()}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>switchTab(b.dataset.tab);
+function editCell(cell,r){cell.classList.add('txedit');let current=override(r);cell.append(el('span',classify(r)||'Unclassified',current?'tag exception-tag':'tag'));if(current)cell.append(el('div','Transaction exception','muted'));if(!unique(r)){cell.append(el('div','Duplicate identity; override disabled','muted'));return}let inp=catPair(current||classify(r),'Exception category');let actions=el('div',undefined,'actions');actions.append(inp.wrap,btn('Save exception',()=>setOverride(r,inp.value)));inp.wrap.onkeydown=e=>{if(e.key==='Enter')setOverride(r,inp.value)};if(current)actions.append(btn('Reset to default',()=>resetOverride(r),'small danger'));cell.append(actions)}
+function txFiltered(){let q=norm($('txSearch').value),state=$('txState').value;return rows.filter(r=>(txDayLimit===null||Number(cashDate(r).slice(8,10))<=txDayLimit)&&(txMonth==='all'||monthKey(r.date)===txMonth)&&(txBank==='all'||r.bank===txBank)&&($('txFlow').value==='all'||r[$('txFlow').value]>0)&&(txFilter==='all'||(txFilter==='unclassified'?!classify(r):(txFilter.startsWith('parent:')?parentKey(classify(r))===txFilter:leafKey(classify(r))===txFilter)))&&(state==='all'||(state==='exception'?!!override(r):!override(r)))&&(!q||norm([r.bank,r.date,r.text,classify(r),defaultCategory(r)].join(' ')).includes(q)))}
+function renderTransactions(){txMonth=fillOptions($('txMonth'),[['all','All months'],...monthsFor(rows).map(m=>[m,monthLabel(m)])],txMonth);txBank=fillOptions($('txBank'),[['all','All banks'],...bankList().map(b=>[b,b])],txBank);let sel=$('txCategory'),cats=[...new Set(rows.map(classify).filter(Boolean))].sort();if(txFilter.startsWith('cat:')&&!cats.includes(txFilter.slice(4)))cats.push(txFilter.slice(4));sel.replaceChildren(...[['all','All categories'],['unclassified','Unclassified'],...[...new Set(cats.map(c=>splitCat(c)[0]))].map(c=>['parent:'+c,c+' (all subcategories)']),...cats.map(c=>['cat:'+c,c])].map(([v,t])=>{let o=el('option',t);o.value=v;return o}));sel.value=txFilter;let all=txFiltered();$('txDayNotice').classList.toggle('hide',txDayLimit===null);$('txDayText').textContent=txDayLimit===null?'':'Comparison drill-down: days 1–'+txDayLimit+' only. ';txPage=Math.max(0,Math.min(txPage,Math.ceil(all.length/PAGE)-1));let shown=all.slice(txPage*PAGE,(txPage+1)*PAGE),body=$('txRows');body.replaceChildren();for(let r of shown){let tr=el('tr'),c=el('input');c.type='checkbox';c.disabled=!unique(r);c.checked=txSelected.has(txKey(r));c.onchange=()=>{c.checked?txSelected.add(txKey(r)):txSelected.delete(txKey(r));updateTxSelection()};td(tr).append(c);td(tr,r.date+' · '+r.bank);td(tr,r.text,'raw');td(tr,fmt(r.debit),'num');td(tr,fmt(r.credit),'num');td(tr,defaultCategory(r)||'Unclassified');editCell(td(tr),r);body.append(tr)}if(!shown.length){let tr=el('tr');td(tr,'No matching transactions.','muted').colSpan=7;body.append(tr)}$('txPageInfo').textContent=all.length?`${txPage*PAGE+1}–${Math.min((txPage+1)*PAGE,all.length)} of ${all.length}`:'0 transactions';$('txPrev').disabled=txPage===0;$('txNext').disabled=(txPage+1)*PAGE>=all.length;updateTxSelection()}
+function updateTxSelection(){let shown=txFiltered().slice(txPage*PAGE,(txPage+1)*PAGE).filter(unique);$('txCount').textContent=txSelected.size+' selected';$('txBulk').disabled=$('txReset').disabled=!txSelected.size;$('txSelectAll').checked=shown.length>0&&shown.every(r=>txSelected.has(txKey(r)));$('txSelectAll').indeterminate=shown.some(r=>txSelected.has(txKey(r)))&&!$('txSelectAll').checked}
+$('txCategory').onchange=()=>{txFilter=$('txCategory').value;txPage=0;txSelected.clear();renderTransactions()};$('txMonth').onchange=()=>{txDayLimit=null;txMonth=$('txMonth').value;txPage=0;txSelected.clear();renderTransactions()};$('txBank').onchange=()=>{txDayLimit=null;txBank=$('txBank').value;txPage=0;txSelected.clear();renderTransactions()};for(let id of ['txSearch','txState','txFlow'])$(id).addEventListener(id==='txSearch'?'input':'change',()=>{txPage=0;txSelected.clear();renderTransactions()});$('txPrev').onclick=()=>{txPage--;renderTransactions()};$('txNext').onclick=()=>{txPage++;renderTransactions()};$('txSelectAll').onchange=()=>{for(let r of txFiltered().slice(txPage*PAGE,(txPage+1)*PAGE).filter(unique))$('txSelectAll').checked?txSelected.add(txKey(r)):txSelected.delete(txKey(r));renderTransactions()};$('txBulk').onclick=()=>{let cat=$('txBulkCat').value.trim();if(!cat)return status('Enter an exception category.');for(let k of txSelected){let r=txIndex.get(k);if(r?.length===1)exceptions.set(k,{key:k,category:cat,transaction:snapshot(r[0])})}txSelected.clear();save();render()};$('txReset').onclick=()=>{for(let k of txSelected)exceptions.delete(k);txSelected.clear();save();render()};
+function renderExceptions(){let b=$('exceptionRows');b.replaceChildren();for(let [k,x] of exceptions){let matched=txIndex.get(k)||[],r=matched.length===1?matched[0]:x.transaction,tr=el('tr');td(tr,r.date+' · '+r.bank);td(tr,r.text,'raw');td(tr,fmt(r.debit+r.credit),'num');td(tr,matched.length===1?defaultCategory(r)||'Unclassified':'—');let inp=catPair(x.category,'Exception category');let c=td(tr);c.append(inp.wrap,btn('Save',()=>{if(!inp.value.trim())return status('Enter an exception category.');x.category=inp.value.trim();save();render()}));let a=td(tr);a.append(el('span',matched.length===1?'Matched':matched.length?'Ambiguous — inactive':'Not in current file','tag'),btn('Reset / delete',()=>{exceptions.delete(k);save();render()},'small danger'));b.append(tr)}if(!exceptions.size){let tr=el('tr');td(tr,'No exceptions yet. Review a group or drill into a category to create one.','muted').colSpan=6;b.append(tr)}}
+for(let id of ['search','direction','state','sort'])$(id).addEventListener(id==='search'?'input':'change',()=>{page=0;renderGroups()});$('prev').onclick=()=>{page--;renderGroups()};$('next').onclick=()=>{page++;renderGroups()};$('selectPage').onchange=()=>{for(let g of visibleGroups().slice(page*PAGE,(page+1)*PAGE))$('selectPage').checked?selected.add(g.k):selected.delete(g.k);renderGroups()};$('bulkApply').onclick=()=>assign([...selected],$('bulkCategory').value);$('clearSelection').onclick=()=>{selected.clear();renderGroups()};
+$('addRule').onclick=()=>{let pattern=norm($('pattern').value),category=$('ruleCat').value.trim();if(pattern.length<3||!category)return status('Enter at least 3 characters and a category.');let r={type:'contains',pattern,flow:$('ruleDir').value,category},list=rows.filter(x=>matches(r,x)),box=$('preview');box.classList.remove('hide');box.replaceChildren(el('strong',`${list.length} matching transactions · ₹${fmt(list.reduce((s,x)=>s+x.debit+x.credit,0))}`));let sample=el('div');for(let x of list.slice(0,6))sample.append(el('p',`${x.bank} · ${x.date} · ${x.text}`));box.append(sample,el('p','This legacy contains rule is a fallback after scoped, detailed and common rules; earlier contains rules win. To override a common payee, use its expanded custom-rule form.'),btn('Save contains rule',()=>{rules.push(r);save();box.classList.add('hide');render()},'primary'),btn('Cancel',()=>box.classList.add('hide')))};
+function download(name,content,type){let u=URL.createObjectURL(new Blob([content],{type})),a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function csvCell(v){let s=String(v??'');if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}function csv(a){return '\ufeff'+a.map(r=>r.map(csvCell).join(',')).join('\r\n')}
+function backup(){download('expense-masters.json',JSON.stringify({version:4,rules:rules.map(recordOut),exceptions:[...exceptions.values()].map(recordOut)},null,2),'application/json')} $('backup').onclick=backup;$('exceptionBackup').onclick=backup;$('exceptionImport').onclick=()=>$('masterFile').click();$('exceptionCsv').onclick=()=>download('transaction-exception-master.csv',csv([['Transaction key','Bank','Date','Narration','Debit','Credit','Exception category','Exception subcategory','Status'],...[...exceptions.values()].map(x=>[x.key,x.transaction.bank,x.transaction.date,x.transaction.text,x.transaction.debit,x.transaction.credit,...splitCat(x.category),txIndex.get(x.key)?.length===1?'Matched':txIndex.has(x.key)?'Ambiguous':'Unmatched'])]),'text/csv;charset=utf-8');$('csvMaster').onclick=()=>download('category-master.csv',csv([['Type','Pattern','Parent scope','Flow','Category','Subcategory'],...rules.map(r=>[r.type,r.pattern,r.parent||'',r.flow,...splitCat(r.category)])]),'text/csv;charset=utf-8');$('exportTx').onclick=()=>download('classified-transactions.csv',csv([['Bank','Date','Narration','Debit','Credit','Group','Detailed narration','Category','Subcategory','Default category','Default subcategory','Exception category','Exception subcategory','Transaction key'],...rows.map(r=>[r.bank,r.date,r.text,r.debit,r.credit,merchant(r),detailSignature(r),...splitCat(classify(r)||'Unclassified'),...splitCat(defaultCategory(r)),...splitCat(override(r)),txKey(r)])]),'text/csv;charset=utf-8');$('importMaster').onclick=()=>$('masterFile').click();$('masterFile').onchange=async()=>{try{let obj=JSON.parse(await $('masterFile').files[0].text()),a=obj.rules;if(!Array.isArray(a)||!a.every(validRule))throw Error('Invalid master format');let ex=obj.exceptions;if(ex!==undefined&&(!Array.isArray(ex)||!ex.every(validException)||new Set(ex.map(x=>x.key)).size!==ex.length))throw Error('Invalid exception master');if(confirm('Replace current rules with '+a.length+' imported rules? '+(ex===undefined?'Existing exceptions will be kept.':'Replace exceptions with '+ex.length+' imported entries.'))){rules=a.map(recordIn);if(ex!==undefined)exceptions=new Map(ex.map(x=>[x.key,recordIn(x)]));save();render()}}catch(e){status('Import failed: '+e.message)}$('masterFile').value=''};$('clearMaster').onclick=()=>{if(confirm('Delete all category rules? Export a backup first if needed.')){rules=[];save();render()}};
+// Excel/CSV import: ZIP central directory + OOXML; no third-party libraries.
+function parseCSV(s){s=s.replace(/^\ufeff/,'');let result=[],row=[],field='',quote=false;for(let i=0;i<s.length;i++){let c=s[i];if(quote){if(c==='"'&&s[i+1]==='"'){field+='"';i++}else if(c==='"')quote=false;else field+=c}else if(c==='"'&&field==='')quote=true;else if(c===','){row.push(field);field=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(field);result.push(row);row=[];field=''}else field+=c}if(field||row.length){row.push(field);result.push(row)}return result}
+function xml(s){let d=new DOMParser().parseFromString(s,'application/xml');if(d.getElementsByTagName('parsererror').length)throw Error('Invalid Excel XML');return d}const tags=(e,n)=>Array.from(e.getElementsByTagNameNS('*',n));
+async function unzip(buf){let a=new Uint8Array(buf),v=new DataView(buf),end=-1;for(let i=a.length-22;i>=Math.max(0,a.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){end=i;break}if(end<0)throw Error('Not a supported XLSX ZIP file');let n=v.getUint16(end+10,true),p=v.getUint32(end+16,true),out=new Map,dec=new TextDecoder();for(let i=0;i<n;i++){if(v.getUint32(p,true)!==0x02014b50)throw Error('Unsupported ZIP structure');const zipHeader = p;let method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),ex=v.getUint16(p+30,true),co=v.getUint16(p+32,true),off=v.getUint32(p+42,true),name=dec.decode(a.slice(p+46,p+46+nl));p+=46+nl+ex+co;if(!name.endsWith('.xml')&&!name.endsWith('.rels'))continue;let start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),bytes=a.slice(start,start+size);if(method===8){let decoder;
+try { decoder = new DecompressionStream('deflate-raw'); }
+catch {
+  try { decoder = new DecompressionStream('gzip'); }
+  catch { throw Error('Update iOS to import this workbook, or export it as CSV.'); }
+  // ZIP provides the CRC and original length required by the gzip trailer.
+  const trailer = new DataView(new ArrayBuffer(8));
+  trailer.setUint32(0,v.getUint32(zipHeader+16,true),true);
+  trailer.setUint32(4,v.getUint32(zipHeader+24,true),true);
+  bytes = new Blob([new Uint8Array([31,139,8,0,0,0,0,0,0,255]),bytes,trailer.buffer]);
+}
+bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(decoder)).arrayBuffer())}else if(method!==0)throw Error('Unsupported ZIP compression');out.set(name,dec.decode(bytes))}return out}
+async function parseXLSX(buf){let z=await unzip(buf),w=xml(z.get('xl/workbook.xml')),rel=xml(z.get('xl/_rels/workbook.xml.rels')),paths=new Map(tags(rel,'Relationship').map(x=>[x.getAttribute('Id'),x.getAttribute('Target')])),shared=z.has('xl/sharedStrings.xml')?tags(xml(z.get('xl/sharedStrings.xml')),'si').map(x=>tags(x,'t').map(t=>t.textContent).join('')):[],out=[];for(let s of tags(w,'sheet')){let target=paths.get(s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'));if(!target)continue;let path=target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'');let content=z.get(path);if(!content)continue;let data=tags(xml(content),'row').map(r=>{let a=[];for(let c of tags(r,'c')){let ref=c.getAttribute('r')||'A1',col=0;for(let ch of ref.match(/^[A-Z]+/)[0])col=col*26+ch.charCodeAt(0)-64;let t=c.getAttribute('t'),val=tags(c,'v')[0]?.textContent??'';a[col-1]=t==='s'?shared[Number(val)]??'':t==='inlineStr'?tags(c,'t').map(x=>x.textContent).join(''):val}return a});out.push({name:s.getAttribute('name'),data})}return out}
+const header=s=>norm(s).replace(/[^A-Z0-9]/g,'');function amount(v){let s=String(v??'').trim().replace(/[₹,\s]/g,'');if(/^\(.+\)$/.test(s))s='-'+s.slice(1,-1);let n=Number(s);return Number.isFinite(n)?n:0}
+function dateText(v){let s=String(v??'').trim();if(/^\d{5}(\.\d+)?$/.test(s)&&+s>20000&&+s<90000)return new Date(Date.UTC(1899,11,30)+Math.floor(+s)*86400000).toISOString().slice(0,10);return s}
+function extract(data,name){let aliases={date:['DATE','TXNDATE','TRANSACTIONDATE','TRANSDATE','VALUEDATE','VALUEDT'],text:['NARRATION','DESCRIPTION','DETAILS','TRANSACTIONDESCRIPTION','TRANSACTIONDETAILS','PARTICULARS','TEXT'],debit:['DEBIT','DEBITAMOUNT','DEBITAMT','WITHDRAWALAMT','WITHDRAWALAMOUNT','WITHDRAWAL','DR'],credit:['CREDIT','CREDITAMOUNT','CREDITAMT','DEPOSITAMT','DEPOSITAMOUNT','DEPOSIT','CR'],bank:['BANK','BANKNAME','ACCOUNT'],balance:['BALANCE','CLOSINGBALANCE','RUNNINGBALANCE','AVAILABLEBALANCE','BALANCEAMOUNT']};for(let i=0;i<Math.min(data.length,50);i++){let h=Array.from(data[i],header),idx={};for(let k of Object.keys(aliases))idx[k]=aliases[k].map(a=>h.indexOf(a)).find(x=>x>=0)??-1;if(['date','text','debit','credit'].some(k=>idx[k]<0))continue;let out=[];for(let r of data.slice(i+1)){let date=dateText(r[idx.date]),text=String(r[idx.text]??''),debit=amount(r[idx.debit]),credit=amount(r[idx.credit]);if(!date||!text.trim()||(!debit&&!credit))continue;if(debit<0||credit<0)throw Error('Negative debit/credit found in '+name+'; standardize reversals before importing.');let bv=idx.balance>=0?String(r[idx.balance]??'').trim().replace(/[₹,\s]/g,''):'';if(/^\(.+\)$/.test(bv))bv='-'+bv.slice(1,-1);let balance=bv!==''&&Number.isFinite(Number(bv))?Number(bv):null;out.push({bank:idx.bank>=0?String(r[idx.bank]||name):name,date,text,debit,credit,balance})}return out}return null}
+$('upload').onclick = () => $('file').click();
+$('chooseFirst').onclick = () => $('file').click();
+$('restoreFirstRules').onclick = () => $('masterFile').click();
+function importBusy(busy) {
+  for (const id of ['upload','chooseFirst','file']) $(id).disabled = busy;
+}
+
+$('file').onchange = async () => {
+  const file = $('file').files[0];
+  if (!file) return;
+  importBusy(true);
+  try {
+    const name = file.name;
+    let sheets;
+    if (/\.xlsx$/i.test(name)) sheets = await parseXLSX(await file.arrayBuffer());
+    else if (/\.csv$/i.test(name)) sheets = [{name:name.slice(0,-4), data:parseCSV(await file.text())}];
+    else throw new Error('Choose an .xlsx workbook or .csv file.');
+    const imported = [], skipped = [];
+    for (const sheet of sheets) {
+      const parsed = extract(sheet.data,sheet.name);
+      if (parsed === null) skipped.push(sheet.name);
+      else for (const row of parsed) imported.push(row);
+    }
+    if (!imported.length) throw new Error('No transactions found. Include Date, Description, Debit and Credit columns.');
+    if (rows.length && !confirm('Replace the saved statement with ' + imported.length + ' transactions from ' + name + '? Your rules will be kept.')) return;
+    try { await statementStorage.save({name, rows:imported}); }
+    catch { throw new Error('The new statement could not be saved on this device. Check available storage and try again.'); }
+    rows = imported;
+    indexRows();
+    txSelected.clear(); selected.clear(); expanded.clear(); detailExpanded.clear(); groupSelections.clear();
+    txPage = page = 0; txMonth = txBank = txFilter = 'all'; txDayLimit = null; focusPeriod = '';
+    switchTab('analysis');
+    status('Saved ' + rows.length + ' transactions from ' + name + '.' + (skipped.length ? ' Skipped sheets: '+skipped.join(', ')+'.' : ''));
+  } catch (error) {
+    status('Import failed: ' + error.message);
+  } finally {
+    $('file').value = '';
+    importBusy(false);
+  }
+};
+
+let txMonth='all',txBank='all',txDayLimit=null,analysisExcluded=new Set(),analysisExpanded=new Set();
+function monthKey(date){let raw=String(date??'').trim(),dmy=raw.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4}|\d{2})(?:\D|$)/),c=dmy?(dmy[3].length===2?'20'+dmy[3]:dmy[3])+'-'+dmy[2].padStart(2,'0')+'-'+dmy[1].padStart(2,'0'):raw,m=c.match(/^(\d{4})-(\d{2})-(\d{2})(?:\D|$)/);if(!m)return 'Undated';let y=+m[1],mo=+m[2],d=+m[3];if(mo<1||mo>12||d<1||d>new Date(Date.UTC(y,mo,0)).getUTCDate())return 'Undated';return m[1]+'-'+m[2]}
+function monthLabel(m){if(m==='Undated')return m;let [y,mo]=m.split('-').map(Number);return new Date(Date.UTC(y,mo-1,1)).toLocaleDateString('en-GB',{month:'short',year:'2-digit',timeZone:'UTC'})}
+function monthsFor(list){let keys=[...new Set(list.map(r=>monthKey(r.date)))].sort(),valid=keys.filter(m=>m!=='Undated'),out=[];if(valid.length){let [y,m]=valid[0].split('-').map(Number),[ey,em]=valid[valid.length-1].split('-').map(Number);if((ey-y)*12+em-m>240)return keys;while(y<ey||(y===ey&&m<=em)){out.push(y+'-'+String(m).padStart(2,'0'));if(++m===13){m=1;y++}}}if(keys.includes('Undated'))out.push('Undated');return out}
+function bankList(){return [...new Set(rows.map(r=>r.bank))].sort()}
+function fillOptions(sel,pairs,preferred=sel.value){sel.replaceChildren(...pairs.map(([v,t])=>{let o=el('option',t);o.value=v;return o}));sel.value=pairs.some(([v])=>v===preferred)?preferred:pairs[0][0];return sel.value}
+function analysisData(){let flow=$('analysisFlow').value,bank=$('analysisBank').value,scope=$('analysisScope').value,base=rows.filter(r=>bank==='all'||r.bank===bank),months=monthsFor(base),totals=new Map(months.map(m=>[m,0])),cats=new Map(),children=new Map(),available=new Map(),count=0;function add(map,k,name,m,cents){if(!map.has(k))map.set(k,{k,name,values:new Map,total:0});let a=map.get(k);a.values.set(m,(a.values.get(m)||0)+cents);a.total+=cents;return a}for(let r of base){let cents=Math.round(Number(r[flow])*100);if(!cents)continue;let category=classify(r),[parent,sub]=splitCat(category),pk=parentKey(category),lk=leafKey(category),k=analysisKey(category),name=category?($('analysisLevel').value==='subcategory'?category:parent):'Unclassified';if(scope==='classified'&&!category)continue;available.set(pk,parent||'Unclassified');if(excludedCategory(category))continue;let m=monthKey(r.date);add(cats,k,name,m,cents);if(!children.has(pk))children.set(pk,new Map());add(children.get(pk),lk,sub||'(No subcategory)',m,cents);totals.set(m,(totals.get(m)||0)+cents);count++}let sorter=(a,b)=>$('analysisSort').value==='name'?a.name.localeCompare(b.name):b.total-a.total||a.name.localeCompare(b.name);let items=[...cats.values()].sort(sorter);for(let it of items)it.children=[...(children.get(it.k)?.values()||[])].sort(sorter);return{flow,bank,months,totals,items,available,count,total:[...totals.values()].reduce((s,v)=>s+v,0)}}
+function analysisDrill(k,m,flow,bank,dayLimit=null){txDayLimit=dayLimit;txFilter=k;txMonth=m;txBank=bank;$('txFlow').value=flow;txPage=0;txSelected.clear();$('txSearch').value='';$('txState').value='all';switchTab('transactions')}
+const afmt=n=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:0});
+function pct(v,t){return t?(v/t*100).toFixed(0)+'%':'—'}
+
+function cashDate(r){let d=canonicalDate(r.date);return String(d).slice(0,10)}
+function cashData(bank){let base=rows.filter(r=>bank==='all'||r.bank===bank),months=monthsFor(base),banks=[...new Set(base.map(r=>r.bank))],byBank=new Map(),notes=[];for(let b of banks){let list=base.filter(r=>r.bank===b&&monthKey(r.date)!=='Undated');let order=(arr)=>arr.slice().sort((a,z)=>cashDate(a).localeCompare(cashDate(z)));let f=order(list),rev=order(list.slice().reverse()),score=arr=>arr.slice(1).reduce((n,r,i)=>n+(Number.isFinite(r.balance)&&Number.isFinite(arr[i].balance)&&Math.abs(Math.round((r.balance-arr[i].balance-r.credit+r.debit)*100))>1?1:0),0);let sorted=score(rev)<score(f)?rev:f;let valid=sorted.length>0&&sorted.every(r=>Number.isFinite(r.balance))&&score(sorted)===0;let first=sorted[0],last=sorted.at(-1),opening=valid?Math.round((first.balance-first.credit+first.debit)*100):null;byBank.set(b,{sorted,valid,opening,first,last});notes.push(b+': '+(first?cashDate(first)+' to '+cashDate(last):'no valid dates')+(valid?'':' (closing balance unavailable or unreconciled)'))}let points=months.map(m=>{let subset=base.filter(r=>monthKey(r.date)===m&&!excludedSelf(classify(r))),debit=subset.reduce((n,r)=>n+Math.round(r.debit*100),0),credit=subset.reduce((n,r)=>n+Math.round(r.credit*100),0),balance=0,inferred=[];let complete=m!=='Undated'&&banks.length>0;for(let [b,v] of byBank){if(!v.valid||m==='Undated'){complete=false;continue}let last=v.sorted.filter(r=>monthKey(r.date)<=m).at(-1);if(last){balance+=Math.round(last.balance*100);if(monthKey(last.date)<m)inferred.push(b+' carried forward')}else{balance+=v.opening;inferred.push(b+' opening balance inferred')}}return {m,debit,credit,net:credit-debit,balance:complete?balance:null,inferred}});return{points,notes}}
+let focusPeriod = '';
+function largestDebitCategory(includedRows) {
+  const totals = new Map();
+  for (const row of includedRows) {
+    if (row.debit <= 0) continue;
+    const [parent] = splitCat(classify(row));
+    const category = parent || 'Unclassified';
+    const cents = Math.round(row.debit * 100);
+    totals.set(category, (totals.get(category) || 0) + cents);
+  }
+  return [...totals].sort(([a, first], [b, second]) =>
+    second - first || a.localeCompare(b)
+  )[0];
+}
+function updateMonthFocus(points, bank) {
+  const picker = $('focusMonth');
+  const card = picker.closest('aside');
+  card.hidden = !points.length;
+  if (!points.length) return;
+  if (!points.some(point => point.m === focusPeriod)) {
+    focusPeriod = points.filter(point => point.m !== 'Undated').at(-1)?.m || points.at(-1).m;
+  }
+  fillOptions(picker, points.map(point => [point.m, monthLabel(point.m)]), focusPeriod);
+
+  function selectMonth(month) {
+    focusPeriod = month;
+    picker.value = month;
+    const point = points.find(item => item.m === month);
+    const entries = rows.filter(row => monthKey(row.date) === month && (bank === 'all' || row.bank === bank));
+    const included = entries.filter(row => !excludedSelf(classify(row)));
+    const largest = included.reduce((best, row) => row.debit > (best?.debit || 0) ? row : best, null);
+    const money = amount => '₹' + amount.toLocaleString('en-IN', {maximumFractionDigits: 2});
+    $('focusNet').textContent = (point.net > 0 ? '+' : point.net < 0 ? '−' : '') + money(Math.abs(point.net) / 100);
+    $('focusNet').dataset.direction = point.net < 0 ? 'down' : point.net > 0 ? 'up' : '';
+    $('focusDebit').textContent = largest ? money(largest.debit) : '—';
+    $('focusPayee').textContent = largest ? merchant(largest) : 'No included debits';
+    $('focusPayee').title = largest ? largest.text : '';
+    const topCategory = largestDebitCategory(included);
+    $('focusCategoryAmount').textContent = topCategory ? money(topCategory[1] / 100) : '—';
+    $('focusCategoryName').textContent = topCategory ? topCategory[0] : 'No included debits';
+    $('focusOpen').textContent = 'View all ' + entries.length.toLocaleString('en-IN') + (entries.length === 1 ? ' entry' : ' entries') + ' →';
+    $('focusOpen').disabled = !entries.length;
+    $('focusOpen').onclick = () => analysisDrill('all', month, 'all', bank);
+    for (const hit of $('cashChart').querySelectorAll('.month-hit')) {
+      hit.setAttribute('aria-pressed', hit.dataset.month === month ? 'true' : 'false');
+    }
+  }
+
+  picker.onchange = () => selectMonth(picker.value);
+  for (const hit of $('cashChart').querySelectorAll('.month-hit')) {
+    const activate = () => {
+      selectMonth(hit.dataset.month);
+      $('cashTooltip').classList.add('hide');
+    };
+    hit.addEventListener('click', activate);
+    hit.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        activate();
+      }
+    });
+  }
+  selectMonth(focusPeriod);
+}
+function renderCashChart(){let bank=$('analysisBank').value,mode=$('balanceMode').value,a=cashData(bank),p=a.points,chart=$('cashChart'),lineName=mode==='net'?'Net cash flow':'Closing balance',legend=$('cashLegend');legend.replaceChildren();for(let [name,color] of [['Debit','var(--debit)'],['Credit','var(--credit)'],[lineName,'var(--balance)']]){let t=el('span'),i=el('i');i.style.background=color;t.append(i,document.createTextNode(name));legend.append(t)}chart.replaceChildren();$('cashTooltip').classList.add('hide');if(!p.length){updateMonthFocus(p,bank);chart.append(el('p','No transactions for this bank.','muted'));return}let ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),W=Math.max(800,p.length*105+90),H=330,L=84,R=24,T=22,B=45;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);function node(tag,attrs,text){let n=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n}let lineKey=mode==='net'?'net':'balance',vals=p.flatMap(d=>[d.debit,d.credit,d[lineKey]]).filter(Number.isFinite),lo=Math.min(0,...vals),hi=Math.max(1,...vals),raw=(hi-lo)/5,step=Math.pow(10,Math.floor(Math.log10(raw))),mult=[1,2,2.5,5,10].find(x=>x*step>=raw)||10;step*=mult;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;let y=v=>T+(hi-v)/(hi-lo)*(H-T-B),dx=(W-L-R)/p.length,x=i=>L+dx*(i+.5),bw=Math.min(28,dx*.28),ru=v=>afmt(v/100),axis=v=>afmt(v/100);for(let v=lo;v<=hi+step*.01;v+=step){svg.append(node('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v===0?'var(--axis)':'var(--grid)','stroke-width':v===0?1.3:1}),node('text',{x:L-9,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'var(--tick)'},'₹'+axis(v)))}let prev=null;for(let i=0;i<p.length;i++){let d=p[i],xx=x(i);for(let [k,offset,color] of [['debit',-bw-2,'var(--debit)'],['credit',2,'var(--credit)']]){let rect=node('rect',{x:xx+offset,y:y(d[k]),width:bw,height:Math.max(0,y(0)-y(d[k])),rx:3,fill:color});rect.append(node('title',{},monthLabel(d.m)+' '+k+': ₹'+ru(d[k])));svg.append(rect)}svg.append(node('text',{x:xx,y:H-18,'text-anchor':'middle','font-size':12,fill:'var(--month)'},monthLabel(d.m)));let v=d[lineKey];if(Number.isFinite(v)){if(prev)svg.append(node('line',{x1:prev.x,y1:prev.y,x2:xx,y2:y(v),stroke:'var(--balance)','stroke-width':2.6}));prev={x:xx,y:y(v)}}else prev=null}for(let i=0;i<p.length;i++){let d=p[i],v=d[lineKey];if(!Number.isFinite(v))continue;let circle=node('circle',{cx:x(i),cy:y(v),r:4.3,fill:'var(--balance)',stroke:'var(--outline)','stroke-width':1.5});circle.append(node('title',{},monthLabel(d.m)+' '+lineName+': ₹'+ru(v)+(d.inferred.length?' ('+d.inferred.join('; ')+')':'')));svg.append(circle)}let tip=$('cashTooltip');function showTip(i,cx,cy){let d=p[i];tip.replaceChildren(el('strong',monthLabel(d.m)));for(let [name,k,color] of [['Debit','debit','var(--debit)'],['Credit','credit','var(--credit)'],[lineName,lineKey,'var(--balance)']]){let line=el('div',undefined,'tip-row'),dot=el('i');dot.style.background=color;line.append(dot,document.createTextNode(name),el('b',Number.isFinite(d[k])?'₹'+ru(d[k]):'Unavailable'));tip.append(line)}if(lineKey==='balance'&&d.inferred.length)tip.append(el('small',d.inferred.join('; ')));tip.classList.remove('hide');let tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-tw-8,cx+14))+'px';tip.style.top=Math.max(8,Math.min(innerHeight-th-8,cy+14))+'px'}function hideTip(){tip.classList.add('hide')}for(let i=0;i<p.length;i++){let d=p[i],hit=node('rect',{x:L+dx*i,y:T,width:dx,height:H-T-B,fill:'transparent',class:'month-hit',role:'button','data-month':d.m,tabindex:0,'aria-label':monthLabel(d.m)+' Debit ₹'+ru(d.debit)+', Credit ₹'+ru(d.credit)+', '+lineName+' '+(Number.isFinite(d[lineKey])?'₹'+ru(d[lineKey]):'Unavailable')});hit.addEventListener('pointerenter',e=>showTip(i,e.clientX,e.clientY));hit.addEventListener('pointermove',e=>showTip(i,e.clientX,e.clientY));hit.addEventListener('pointerleave',hideTip);hit.addEventListener('focus',()=>{let b=hit.getBoundingClientRect();showTip(i,b.left+b.width/2,b.top+24)});hit.addEventListener('blur',hideTip);hit.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});svg.append(hit)}svg.addEventListener('pointerleave',hideTip);chart.append(svg);updateMonthFocus(p,bank);let tb=$('cashRows');tb.replaceChildren();for(let d of p){let tr=el('tr');td(tr,monthLabel(d.m));for(let k of ['debit','credit','net','balance'])td(tr,Number.isFinite(d[k])?'₹'+ru(d[k])+(k==='balance'&&d.inferred.length?'*':''):'Unavailable','num');tb.append(tr)}$('cashNote').textContent=($('excludeSelf').checked?'Debit, credit and net cash flow exclude transactions whose final category is Self Transfer. ':'Debit, credit and net cash flow include Self Transfer. ')+'Other category exclusions do not affect this chart. Closing balance uses all actual bank transactions, including transfers. Excluded transfers may be unmatched, especially for a single bank; adjusted net cash flow need not equal the balance change. The latest month may be incomplete. '+(p.some(d=>d.balance===null)?'Closing balance unavailable for some or all months; switch to net cash flow if needed. ':'');$('cashCoverage').textContent='* Opening balances before the first listed transaction are inferred from that transaction; balances for months without activity are carried forward. Bank statement coverage: '+a.notes.join(' · ')+'. The latest combined balance may use different dates.'}
+$('balanceMode').onchange=renderCashChart;
+$('excludeSelf').onchange=()=>{$('excludeSelfSummary').checked=$('excludeSelf').checked;render()};
+$('excludeSelfSummary').onchange=()=>{$('excludeSelf').checked=$('excludeSelfSummary').checked;render()};
+
+function watchData(a){
+ let base=rows.filter(r=>(a.bank==='all'||r.bank===a.bank)&&monthKey(r.date)!=='Undated'),months=a.months.filter(m=>m!=='Undated');
+ let start=$('watchStart').value,end=$('watchMonth').value,period=$('watchPeriod').value,selected=months.filter(m=>m>=start&&m<=end);
+ let coverage=new Map();for(let r of base){let d=cashDate(r),b=r.bank;if(!coverage.has(b)||d>coverage.get(b))coverage.set(b,d)}
+ let missing=[...coverage].filter(([b,d])=>d.slice(0,7)<end).map(([b])=>b),days=m=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate();
+ let dayLimit=null;if(selected.length<2)return {start,end,selected,dayLimit,missing,valid:false,reason:'Select at least two months.'};
+ let endDays=days(end),cuts=[...coverage.values()].map(d=>d.slice(0,7)===end?+d.slice(8,10):d.slice(0,7)>end?endDays:0);
+ if(period==='matched'||(period==='auto'&&cuts.some(d=>d<endDays)))dayLimit=Math.min(...selected.map(days),...cuts);
+ if(dayLimit===0)return {start,end,selected,dayLimit,missing,valid:false,reason:'A selected bank has no recorded coverage through the end month. Select an earlier end month or a single bank.'};
+ let index=new Map(selected.map((m,i)=>[m,i])),map=new Map(a.items.map(it=>[it.k,{k:it.k,name:it.name,values:selected.map(()=>0)}]));
+ for(let r of base){let i=index.get(monthKey(r.date));if(i===undefined||dayLimit!==null&&+cashDate(r).slice(8,10)>dayLimit)continue;let category=classify(r),k=analysisKey(category),item=map.get(k);if(item&&!excludedCategory(category))item.values[i]+=Math.round(Number(r[a.flow])*100)}
+ let items=[...map.values()].filter(x=>x.values.some(v=>v!==0)).map(x=>({...x,...trendStats(x.values)})),totals=selected.map((m,i)=>items.reduce((n,x)=>n+x.values[i],0));return {start,end,selected,dayLimit,missing,items,totals,stats:trendStats(totals),valid:true};
+}
+function trendStats(values){let changes=[],rates=[];for(let i=1;i<values.length;i++){let d=values[i]-values[i-1];changes.push(d);if(values[i-1]>0)rates.push(d/values[i-1]*100)}return {first:values[0],last:values.at(-1),average:values.reduce((a,b)=>a+b,0)/values.length,delta:changes.reduce((a,b)=>a+b,0)/changes.length,pct:rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:null,pairs:rates.length,intervals:changes.length}}
+function signedMoney(c){return (c>0?'+':c<0?'−':'')+'₹'+afmt(Math.abs(c)/100)}
+function signedPct(n){return n===null?'—':(n>0?'+':n<0?'−':'')+afmt(Math.abs(n))+'%'}
+function miniTrend(values,months){let ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),w=82,h=25,hi=Math.max(1,...values),lo=Math.min(0,...values),point=(v,i)=>[3+i*(w-6)/Math.max(1,values.length-1),h-3-(v-lo)/(hi-lo)*(h-6)],title=document.createElementNS(ns,'title');title.textContent=values.map((v,i)=>monthLabel(months[i])+': ₹'+afmt(v/100)).join(' · ');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('class','mini-trend');svg.setAttribute('role','img');svg.setAttribute('aria-label',title.textContent);svg.append(title);let line=document.createElementNS(ns,'polyline');line.setAttribute('points',values.map(point).map(p=>p.join(',')).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','var(--balance)');line.setAttribute('stroke-width','1.8');svg.append(line);return svg}
+function renderWatch(a){let months=a.months.filter(m=>m!=='Undated'),from=$('watchStart'),to=$('watchMonth'),note=$('watchNote'),body=$('watchRows'),head=$('watchHead'),cards=$('watchKpis');body.replaceChildren();head.replaceChildren();cards.replaceChildren();if(months.length<2){from.replaceChildren();to.replaceChildren();note.textContent='At least two dated months are required.';return}let endOpts=months.slice(1).map(m=>[m,monthLabel(m)]),preferred=endOpts.some(([m])=>m===to.value)?to.value:(months.length>=3?months.at(-2):months.at(-1));fillOptions(to,endOpts,preferred);let startOpts=months.filter(m=>m<to.value).map(m=>[m,monthLabel(m)]);fillOptions(from,startOpts,from.value);let w=watchData(a);$('watchTitle').textContent=a.flow==='debit'?'Spending trend watchlist · average monthly change':'Credit trend watchlist · average monthly change';
+ let span=w.dayLimit===null?'All recorded dates':'Days 1–'+w.dayLimit+' in every month';note.textContent=monthLabel(w.start)+' to '+monthLabel(w.end)+' · '+w.selected.length+' months · '+span+'. '+(w.valid?'':' '+w.reason+' ')+(w.missing.length?'Coverage warning: '+w.missing.join(', ')+' has no recorded coverage through the end month. ':'')+'Statement coverage is estimated from latest recorded transaction dates; missing or incomplete months can affect trends.';if(!w.valid)return;
+ let rank=$('watchRank').value,metric=x=>rank==='percent'?x.pct:x.delta,direction=$('watchDirection').value,limit=$('watchLimit').value,items=w.items.filter(x=>metric(x)!==null&&(direction==='up'?metric(x)>0:direction==='down'?metric(x)<0:metric(x)!==0)).sort((x,y)=>direction==='up'?metric(y)-metric(x):direction==='down'?metric(x)-metric(y):Math.abs(metric(y))-Math.abs(metric(x)));if(limit!=='all')items=items.slice(0,+limit);let scale=Math.max(1,...items.map(x=>Math.abs(x.delta))),inc=w.items.filter(x=>x.delta>0),dec=w.items.filter(x=>x.delta<0);
+ for(let [name,value] of [[a.flow==='debit'?'Average monthly spending change':'Average monthly credit change',signedMoney(w.stats.delta)+' · '+signedPct(w.stats.pct)],['Increasing categories ('+inc.length+')',signedMoney(inc.reduce((n,x)=>n+x.delta,0))+'/mo'],['Decreasing categories ('+dec.length+')',signedMoney(dec.reduce((n,x)=>n+x.delta,0))+'/mo']]){let c=el('div',undefined,'card');c.append(el('span',name),el('strong',value));cards.append(c)}
+ let h=el('tr');for(let [i,t] of ['Final category',monthLabel(w.start),monthLabel(w.end),'Avg expense / mo','Avg change ₹ / mo','Change visual','Avg change % / mo','Monthly trend'].entries())h.append(el('th',t,[1,2,3,4,6].includes(i)?'num':''));head.append(h);
+ for(let it of items){let tr=el('tr');td(tr,it.name);for(let [k,m] of [['first',w.start],['last',w.end]]){let c=td(tr,undefined,'num');if(it[k])c.append(btn(afmt(it[k]/100),()=>analysisDrill(it.k,m,a.flow,a.bank,w.dayLimit),'cell-button'));else c.textContent='—'}td(tr,afmt(it.average/100),'num');let cls=it.delta>0?'watch-up':it.delta<0?'watch-down':'';td(tr,signedMoney(it.delta),'num '+cls);let bar=el('div',undefined,'watch-bar'),inner=el('i');inner.style.width=(Math.abs(it.delta)/scale*50)+'%';inner.style.left=it.delta>0?'50%':(50-Math.abs(it.delta)/scale*50)+'%';inner.style.background=it.delta>0?'var(--increase)':'var(--decrease)';bar.title=signedMoney(it.delta)+'/month';bar.setAttribute('role','img');bar.setAttribute('aria-label',bar.title);bar.append(inner);td(tr).append(bar);let pc=td(tr,it.pct===null?(it.last>0?'New / no base':'—'):signedPct(it.pct),'num '+(it.pct>0?'watch-up':it.pct<0?'watch-down':''));pc.append(el('span',it.pairs+'/'+it.intervals+' valid pairs','pair-note'));td(tr).append(miniTrend(it.values,w.selected));body.append(tr)}
+ if(!items.length){let tr=el('tr');td(tr,'No matching category changes for this period and ranking.','watch-empty').colSpan=8;body.append(tr)}
+}
+for(let id of ['watchStart','watchMonth','watchPeriod','watchDirection','watchLimit','watchRank'])$(id).onchange=()=>renderWatch(analysisData());
+$('txClearDay').onclick=()=>{txDayLimit=null;txPage=0;txSelected.clear();renderTransactions()};
+
+
+function renderAnalysis(){fillOptions($('analysisBank'),[['all','All banks'],...bankList().map(b=>[b,b])]);renderCashChart();let a=analysisData();renderWatch(a);let excluded=$('analysisExclude');excluded.replaceChildren();for(let [k,name] of [...a.available].sort((x,y)=>x[1].localeCompare(y[1]))){let l=el('label',undefined,'actions'),c=el('input');c.type='checkbox';c.checked=analysisExcluded.has(k)||(isSelfTransfer(name)&&$('excludeSelf').checked);c.disabled=isSelfTransfer(name)&&$('excludeSelf').checked;c.onchange=()=>{c.checked?analysisExcluded.add(k):analysisExcluded.delete(k);renderAnalysis()};l.append(c,el('span',name+(c.disabled?' (automatically excluded)':'')));excluded.append(l)}let reset=btn('Clear exclusions',()=>{analysisExcluded.clear();renderAnalysis()});excluded.append(reset);$('analysisKpis').replaceChildren(...[['Included '+(a.flow==='debit'?'debits':'credits'),'₹'+afmt(a.total/100)],['Transactions included',String(a.count)],['Categories included',String(a.items.length)]].map(([label,value])=>{let c=el('div',undefined,'card');c.append(el('span',label),el('strong',value));return c}));let h=el('tr');h.append(el('th','Final category'));for(let m of a.months){let th=el('th',monthLabel(m),'num');h.append(th)}h.append(el('th','Total (₹)','num'),el('th','Monthly trend'));$('analysisHead').replaceChildren(h);let body=$('analysisRows');body.replaceChildren();
+  const datedMonths = a.months.filter(month => month !== 'Undated');
+
+  function addTrend(row, values) {
+    const column = td(row);
+    if (datedMonths.length < 2) {
+      column.textContent = '—';
+      column.title = 'A trend needs at least two dated months';
+      return;
+    }
+    column.append(miniTrend(datedMonths.map(month => values.get(month) || 0), datedMonths));
+  }
+
+  function addAmount(row, amount, category, month) {
+    const column = td(row, undefined, 'num');
+    if (!amount) {
+      column.append(el('span', '—', 'zero'));
+      return;
+    }
+    const button = btn(afmt(amount / 100), () => analysisDrill(category, month, a.flow, a.bank), 'cell-button');
+    button.title = 'View matching transactions';
+    column.append(button);
+  }
+
+  function addCategoryRow(item, rowClass, expandable) {
+    const row = el('tr', undefined, rowClass);
+    const label = td(row);
+    if (expandable) {
+      const expanded = analysisExpanded.has(item.k);
+      label.append(btn(expanded ? '−' : '+', () => {
+        if (expanded) analysisExpanded.delete(item.k);
+        else analysisExpanded.add(item.k);
+        renderAnalysis();
+      }, 'expand-cat'));
+    }
+    label.append(btn(item.name, () => analysisDrill(item.k, 'all', a.flow, a.bank), 'category-link'));
+    for (const month of a.months) addAmount(row, item.values.get(month), item.k, month);
+    addAmount(row, item.total, item.k, 'all');
+    addTrend(row, item.values);
+    body.append(row);
+  }
+
+  for (const item of a.items) {
+    const expandable = item.k.startsWith('parent:') && item.children.some(child => child.name !== '(No subcategory)');
+    addCategoryRow(item, expandable ? 'parent-row' : '', expandable);
+    if (expandable && analysisExpanded.has(item.k)) {
+      for (const child of item.children) addCategoryRow(child, 'child-row', false);
+    }
+  }
+  if (!a.items.length) {
+    const row = el('tr');
+    td(row, 'No transactions match the selected filters.', 'muted').colSpan = a.months.length + 3;
+    body.append(row);
+  }
+  const foot = el('tr');
+  td(foot, 'Total');
+  for (const month of a.months) td(foot, afmt((a.totals.get(month) || 0) / 100), 'num');
+  td(foot, afmt(a.total / 100), 'num');
+  addTrend(foot, a.totals);
+  $('analysisFoot').replaceChildren(foot);$('analysisNote').textContent='Amounts in ₹. Statement coverage may differ by bank; latest month may be incomplete. '+(a.months.includes('Undated')?'Unrecognised transaction dates appear under Undated. ':'')+($('excludeSelf').checked?'Self Transfer excluded. ':'Self Transfer included unless separately excluded. ')+(analysisExcluded.size?'Additional category exclusions active.':'')}
+for(let id of ['analysisFlow','analysisBank','analysisScope','analysisSort','analysisLevel'])$(id).onchange=renderAnalysis;
+$('analysisExport').onclick = () => {
+  const data = analysisData();
+  const monthAmounts = values => data.months.map(month => (values.get(month) || 0) / 100);
+  const records = [['Category', 'Subcategory', ...data.months.map(month => monthLabel(month) + ' (INR)'), 'Total (INR)']];
+  for (const item of data.items) records.push([...splitCat(item.name), ...monthAmounts(item.values), item.total / 100]);
+  records.push(['Total', '', ...monthAmounts(data.totals), data.total / 100]);
+  download('monthly-category-analysis-' + data.flow + '.csv', csv(records), 'text/csv;charset=utf-8');
+};
+
+for (const id of ['bulkCategory','ruleCat','txBulkCat']) staticPair(id);
+async function startPhoneApp() {
+  prepareOffline();
+  try {
+    const saved = await statementStorage.read();
+    if (saved) {
+      rows = saved.rows;
+      indexRows();
+      status('Restored ' + rows.length + ' transactions from ' + saved.name + '.');
+    }
+  } catch {
+    status('Could not read the saved statement. Reopen the app or import your workbook from Files.');
+  } finally {
+    importBusy(false);
+    render();
+  }
+}
+startPhoneApp();
+</script></body></html>

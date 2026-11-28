@@ -1,0 +1,23 @@
+Expense Studio for iPhone
+
+GitHub Pages setup (free with a public repository)
+1. Sign in to GitHub and open https://github.com/new. Name the repository expense-studio, choose Public, select Add a README file, and click Create repository.
+2. On the Code tab, choose Add file > Upload files. Upload the eight files from the iPhone Home Screen folder directly into the repository root. Check that index.html appears beside README.md, then commit to main. Your public repository should contain only the app files and setup instructions. Keep the desktop HTML, Excel statements, and personal rules JSON in your own storage.
+3. Go to the repository's Settings > Pages. Under Build and deployment, select Deploy from a branch. Select main and / (root), then Save.
+4. Wait for Settings > Pages to show Visit site. Open that link in Safari on your iPhone. Its usual form is https://YOUR-USERNAME.github.io/expense-studio/.
+
+Install on iPhone
+1. In iPhone Safari, open the published site. Tap Share > Add to Home Screen. Enable Open as Web App if offered, then tap Add.
+2. Launch Expense Studio from its new Home Screen icon while connected. Wait for “Ready offline”. Import your statement in this Home Screen app. You can then close it, switch on Airplane Mode, and reopen it from the icon.
+
+Statements and rules
+Save your Excel workbook in Files > On My iPhone, or use Keep Downloaded for a file in iCloud Drive. Tap Open statement and choose the .xlsx file in Files. CSV files are also supported. Use a current iOS version. An Excel 97–2003 .xls file must first be saved as .xlsx.
+The importer looks for date, description/narration, debit/withdrawal and credit/deposit columns. Bank/account and running balance columns are optional. A workbook can contain several bank sheets.
+The app keeps the last successfully imported statement on the device. Importing another statement replaces the displayed dataset. Combine months in one workbook to compare them.
+To bring existing rules over, use Back up rules in the desktop app. Save that JSON file in Files, then choose Category master > Import master JSON on iPhone.
+Keep your source workbook and a rules backup in Files so you can restore them if app storage is cleared. The app does not write transactions back into Excel.
+
+Your iCloud Drive folder
+Create a folder such as iCloud Drive > Expenses in Files. Keep your statement and expense-masters.json there. For offline access, download both files or select Keep Downloaded in Files.
+At first setup, select Bring rules from iCloud Drive > Choose rules backup if you have an existing JSON file. Later you can always restore it under Category master > Import master JSON.
+Rules save automatically inside the app. To update the separate iCloud backup, tap Back up rules after editing, then save or move the downloaded JSON into your Expenses folder. Choose Replace if prompted and you want to update the existing copy.
